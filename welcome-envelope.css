@@ -1,0 +1,76 @@
+.artwork.envelope-artwork {
+  width: min(100%, 480px);
+  max-width: none;
+  margin: 0;
+}
+
+.envelope-toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  text-align: center;
+}
+
+.addressed-envelope {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.envelope-folds {
+  transform-box: view-box;
+  transform-origin: 180px 130px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(1px 3px 1px rgb(93 57 40 / 14%)) drop-shadow(3px 9px 8px rgb(93 57 40 / 12%));
+  transition: transform 420ms ease;
+}
+
+.envelope-front-flap, .envelope-rear-flap {
+  transform-box: view-box;
+  transform-origin: 180px 40px;
+}
+
+/* One face folds down to the hinge as the other lifts behind the note. */
+.envelope-front-flap { transform: scaleY(1); transition: transform 180ms ease-out 190ms; }
+.envelope-rear-flap { transform: scaleY(0); transition: transform 190ms ease-in; }
+.envelope-insert { transition: transform 195ms ease-in; }
+.addressed-envelope[data-open="true"] .envelope-folds { transform: translateY(21px) rotate(-1deg) scale(.91); }
+.addressed-envelope[data-open="true"] .envelope-front-flap { transform: scaleY(0); transition: transform 180ms ease-in; }
+.addressed-envelope[data-open="true"] .envelope-rear-flap { transform: scaleY(-.92); transition: transform 230ms ease-out 175ms; }
+.addressed-envelope[data-open="true"] .envelope-insert { transform: translateY(-56px); transition: transform 310ms cubic-bezier(.2,.8,.25,1) 235ms; }
+.envelope-recipient { font: italic 34px "Snell Roundhand", "Palatino Linotype", Georgia, serif; }
+.envelope-sender { font: 15px var(--type); letter-spacing: .06em; }
+
+.envelope-hint {
+  display: inline-block;
+  margin: 6px 0 4px;
+  color: #795747;
+  font: italic 1rem/1.35 var(--display);
+  text-decoration: underline;
+  text-decoration-color: #c4a99a;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .envelope-toggle:hover .addressed-envelope[data-open="false"] .envelope-folds {
+    transform: rotate(-2.5deg) translateY(-2px);
+  }
+  .envelope-toggle:hover .envelope-hint { color: var(--red); }
+}
+
+@media (max-width: 700px) {
+  .artwork.envelope-artwork {
+    width: min(100%, 320px);
+    margin: 0 auto 14px;
+  }
+  .envelope-hint { margin-top: 0; font-size: .94rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-folds, .envelope-front-flap, .envelope-rear-flap, .envelope-insert { transition: none; }
+}

@@ -1,0 +1,120 @@
+.rg-film {
+  width: 100%; height: 100%; display: block; overflow: hidden;
+  --rg-runtime: 3.2s;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.rg-film .rg-actor, .rg-film .rg-stand { stroke: #794530; stroke-width: 2.2; }
+.rg-film .rg-seam, .rg-film .rg-floor { fill: none; stroke: #985b40; stroke-width: 1.3; }
+.rg-film .rg-floor { opacity: .57; }
+.rg-film .rg-cut { fill: none; stroke: #b77550; stroke-width: .66; }
+.rg-film .rg-held, .rg-film .rg-flying, .rg-film .rg-broken, .rg-film .rg-speed, .rg-film .rg-cracks { opacity: 0; }
+.rg-film .rg-front-leg { transform-origin: 114px 205px; }
+.rg-film .rg-back-leg { transform-origin: 123px 205px; }
+.rg-film .rg-head { transform-origin: 121px 144px; }
+.rg-film .rg-upper, .rg-film .rg-fore, .rg-film .rg-counter, .rg-film .rg-held, .rg-film .rg-flying { transform-origin: 0 0; }
+.rg-film .rg-upper { transform: rotate(127.11deg); }
+.rg-film .rg-fore { transform: rotate(-78.4deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .date-cinema.is-playing .rg-film .rg-actor { animation: rg-arrive var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-front-leg { animation: rg-step-front var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-back-leg { animation: rg-step-back var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-head { animation: rg-aim var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-upper { animation: rg-reach var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-fore { animation: rg-elbow var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-counter { animation: rg-level var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-held { animation: rg-grip var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-on-stand { animation: rg-take var(--rg-runtime) steps(1,end) both; }
+  .date-cinema.is-playing .rg-film .rg-flying { animation: rg-to-screen var(--rg-runtime) linear both; }
+  .date-cinema.is-playing .rg-film .rg-speed { animation: rg-streaks var(--rg-runtime) linear both; }
+  .date-cinema.is-playing .rg-film .rg-cracks { animation: rg-impact var(--rg-runtime) both; }
+  .date-cinema.is-playing .rg-film .rg-broken { animation: rg-break var(--rg-runtime) steps(1,end) both; }
+  .date-cinema.is-playing .rg-film .rg-piece { animation: rg-fall var(--rg-runtime) both; }
+}
+@keyframes rg-arrive {
+  0% { transform: translate(-165px, 5px); }
+  6% { transform: translate(-105px,-3px); }
+  11% { transform: translate(-56px,3px); }
+  16% { transform: translate(-15px,-2px); }
+  21%,100% { transform: translate(0,0); }
+}
+@keyframes rg-step-front {
+  0%,11% { transform: rotate(-18deg); }
+  6%,16% { transform: rotate(19deg); }
+  22%,43% { transform: rotate(0); }
+  57%,61% { transform: rotate(7deg); }
+  68%,78% { transform: rotate(-10deg); }
+  92%,100% { transform: rotate(-3deg); }
+}
+@keyframes rg-step-back {
+  0%,11% { transform: rotate(18deg); }
+  6%,16% { transform: rotate(-18deg); }
+  22%,43% { transform: rotate(0); }
+  58%,61% { transform: rotate(-4deg); }
+  69%,77% { transform: rotate(9deg); }
+  93%,100% { transform: rotate(0); }
+}
+@keyframes rg-aim {
+  0%,19% { transform: rotate(0); }
+  34%,41% { transform: rotate(7deg); }
+  57%,61% { transform: rotate(-11deg); }
+  69%,77% { transform: rotate(5deg); }
+  84%,100% { transform: rotate(-3deg); }
+}
+/* At pickup the two joints place the palm at (198,183). At release it lands
+   at (190,145). The grip stays 19 units left and 9 below the plate center. */
+@keyframes rg-reach {
+  0%,19% { transform: rotate(127.11deg); }
+  26% { transform: rotate(102.39deg); }
+  34%,37% { transform: rotate(46.82deg); }
+  44% { transform: rotate(38.01deg); }
+  56% { transform: rotate(-111.94deg); }
+  61% { transform: rotate(-121.85deg); animation-timing-function: cubic-bezier(.66,.02,.83,.49); }
+  68% { transform: rotate(35.07deg); }
+  73% { transform: rotate(21.33deg); }
+  89%,100% { transform: rotate(76.31deg); }
+}
+@keyframes rg-elbow {
+  0%,19% { transform: rotate(-78.4deg); }
+  26% { transform: rotate(-96.57deg); }
+  34%,37% { transform: rotate(-43.73deg); }
+  44% { transform: rotate(-102.66deg); }
+  56% { transform: rotate(-60.74deg); }
+  61% { transform: rotate(-41.5deg); animation-timing-function: cubic-bezier(.66,.02,.83,.49); }
+  68% { transform: rotate(-84.35deg); }
+  73% { transform: rotate(-59.15deg); }
+  89%,100% { transform: rotate(-119.79deg); }
+}
+@keyframes rg-level {
+  0%,19% { transform: rotate(-48.71deg); }
+  26% { transform: rotate(-5.82deg); }
+  34%,37% { transform: rotate(-3.09deg); }
+  44% { transform: rotate(64.65deg); }
+  56% { transform: rotate(172.68deg); }
+  61% { transform: rotate(163.35deg); animation-timing-function: cubic-bezier(.66,.02,.83,.49); }
+  68%,100% { transform: rotate(49.28deg); }
+}
+@keyframes rg-grip {
+  0%,33.99% { opacity: 0; transform: rotate(8deg); }
+  34%,37% { opacity: 1; transform: rotate(8deg); }
+  55%,61% { opacity: 1; transform: rotate(-28deg); }
+  67.99% { opacity: 1; transform: rotate(-22deg); }
+  68%,100% { opacity: 0; transform: rotate(-22deg); }
+}
+@keyframes rg-take { 0% { opacity: 1; } 34%,100% { opacity: 0; } }
+@keyframes rg-to-screen {
+  0%,67.99% { opacity: 0; transform: translate(209px,136px) rotate(-22deg) scale(.74,1); }
+  68% { opacity: 1; transform: translate(209px,136px) rotate(-22deg) scale(.74,1); }
+  72% { opacity: 1; transform: translate(196px,143px) rotate(-14deg) scale(1.18,1.38); }
+  75% { opacity: 1; transform: translate(186px,151px) rotate(-7deg) scale(2.07,2.23); }
+  79%,80.99% { opacity: 1; transform: translate(180px,160px) rotate(0) scale(4.45); }
+  81%,100% { opacity: 0; transform: translate(180px,160px) scale(4.45); }
+}
+@keyframes rg-streaks { 0%,68%,82%,100% { opacity: 0; } 75%,78% { opacity: .65; } }
+@keyframes rg-impact { 0%,78.99%,81%,100% { opacity: 0; } 79%,80.99% { opacity: 1; } }
+@keyframes rg-break { 0% { opacity: 0; } 81%,100% { opacity: 1; } }
+@keyframes rg-fall {
+  0%,81% { transform: translate(0,0) rotate(0); }
+  87% { transform: translate(var(--rg-x),var(--rg-lift)) rotate(var(--rg-spin)); animation-timing-function: ease-in; }
+  100% { transform: translate(calc(var(--rg-x) * 1.55),var(--rg-fall)) rotate(calc(var(--rg-spin) * 1.6)); }
+}

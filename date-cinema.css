@@ -1,0 +1,48 @@
+.watching-date { overflow: hidden; }
+#date-cinema {
+  color-scheme: light;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 18px) max(env(safe-area-inset-bottom), 16px) max(env(safe-area-inset-left), 18px);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--scene-field);
+  color: var(--scene-ink);
+}
+#date-cinema[data-activity="golf"], .activity-golf .scene-poster { --scene-field: #e3efde; --scene-ink: #345c44; }
+#date-cinema[data-activity="rage"], .activity-rage .scene-poster { --scene-field: #f9e3ce; --scene-ink: #a74729; }
+#date-cinema[data-activity="skate"], .activity-skate .scene-poster { --scene-field: #e0e8f3; --scene-ink: #415a80; }
+#date-cinema[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+#date-cinema::backdrop { background: transparent; }
+#date-cinema.is-leaving { opacity: 0; transition: opacity 240ms ease-in; pointer-events: none; }
+.cinema-back, .cinema-next {
+  position: relative;
+  z-index: 2;
+  min-height: 46px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.cinema-back { justify-self: start; padding: 0 8px; border: 0; font: 500 1rem/1 var(--body); }
+.cinema-next { justify-self: center; margin: 0 0 clamp(8px, 3vh, 28px); padding: 0 24px; border: 1px solid currentColor; border-radius: 4px; font: 600 1rem/1 var(--body); }
+.cinema-content { align-self: center; justify-self: center; width: min(100vw, 590px); text-align: center; }
+#cinema-title { margin: 0; color: var(--scene-ink); font: italic 500 clamp(2.2rem, 8vw, 3.75rem)/1.1 var(--display); letter-spacing: -.055em; }
+.cinema-art { width: min(100%, 64dvh); margin: 0 auto; }
+.cinema-art > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.activity-print.scene-poster { background: var(--scene-field); color: var(--scene-ink); }
+.scene-poster > svg { display: block; width: 100%; height: 100%; }
+@media (max-height: 460px) and (orientation: landscape) {
+  #date-cinema { grid-template-rows: 1fr; }
+  .cinema-back { position: absolute; top: 8px; left: 10px; }
+  .cinema-next { position: absolute; right: 16px; bottom: 8px; margin: 0; }
+  #cinema-title { font-size: 1.7rem; }
+  .cinema-art { width: min(100%, 80dvh); }
+}

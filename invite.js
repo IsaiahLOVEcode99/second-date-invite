@@ -8,10 +8,13 @@
   const accept = document.getElementById("accept");
   const decline = document.getElementById("decline");
   const back = document.getElementById("back");
+  const cinema = document.getElementById("date-cinema");
+  const cinemaArt = cinema.querySelector(".cinema-art");
+  const cinemaNext = cinema.querySelector(".cinema-next");
   const picks = { activity: "", day: "", time: "" };
   let current = "welcome";
   let stopConfetti = () => {};
-  let activityTransition = null;
+  let cinemaTimer;
 
   const artwork = {
     calendar: '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M11 4v6m10-6v6M5 13h22m-16 6h3m4 0h3"/>',
@@ -86,8 +89,10 @@
   function activityCards() {
     const cards = activities.map(activity => {
       const selected = picks.activity === activity.id;
+      const scene = window.dateScenes?.[activity.id];
+      const poster = scene?.svg.replace('viewBox="0 0 360 350"', 'viewBox="0 55 360 245"') || '';
       return `<button type="button" class="activity-card activity-${activity.id}" data-choice="${activity.id}"${selected ? ' aria-current="true"' : ''}>
-        <span class="activity-print">${window.activityIllustration?.(activity.id) || ''}</span>
+        <span class="activity-print scene-poster" aria-hidden="true">${poster}</span>
         <span class="activity-body">
           <span class="activity-setting">${activity.setting}</span>
           <span class="activity-name">${activity.name}</span>
@@ -133,9 +138,7 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function show(next) {
-    clearTimeout(activityTransition);
-    activityTransition = null;
+  function show(next, focus = true) {
     current = next;
     welcome.hidden = next !== "welcome";
     journey.hidden = next === "welcome";
@@ -176,7 +179,7 @@
       stepLabel.textContent = "Your reply";
       stage.innerHTML = ticket();
     }
-    focusScreen(stage.querySelector(".stage-title"));
+    if (focus) focusScreen(stage.querySelector(".stage-title"));
   }
 
   async function copyPlan(button) {
@@ -207,25 +210,61 @@
   }
 
   function chooseActivity(card) {
-    if (activityTransition !== null) return;
-    const art = card.querySelector(".activity-print");
-    const proceed = () => {
-      setPick("activity", card.dataset.choice);
+    if (cinema.open) return;
+    stopConfetti();
+    const id = card.dataset.choice;
+    const scene = window.dateScenes?.[id];
+    if (reducedMotion.matches || !scene) {
+      setPick("activity", id);
       show("day");
-    };
-    if (reducedMotion.matches || !art.firstElementChild) {
-      proceed();
       return;
     }
-    stopConfetti();
-    const bounds = art.getBoundingClientRect();
-    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-      art.scrollIntoView({ block: "center", behavior: "instant" });
-    }
-    card.classList.add("is-playing");
-    activityTransition = setTimeout(proceed, 1150);
+    cinema.dataset.activity = id;
+    cinema.querySelector("h2").textContent = activities.find(activity => activity.id === id).name;
+    cinemaNext.textContent = id === "skate" ? "Pick a time" : "Pick a day";
+    cinemaArt.innerHTML = scene.svg;
+    cinema.showModal();
+    document.documentElement.classList.add("watching-date");
+    cinema.classList.add("is-playing");
+    cinemaTimer = setTimeout(() => finishCinema(true), scene.duration);
   }
 
+  function closeCinema() {
+    clearTimeout(cinemaTimer);
+    cinema.close();
+    cinema.classList.remove("is-playing", "is-leaving");
+    document.documentElement.classList.remove("watching-date");
+    cinemaArt.replaceChildren();
+  }
+
+  function finishCinema(fade) {
+    if (!cinema.open || cinema.classList.contains("is-leaving")) return;
+    clearTimeout(cinemaTimer);
+    setPick("activity", cinema.dataset.activity);
+    show("day", false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const reveal = () => {
+      closeCinema();
+      focusScreen(stage.querySelector(".stage-title"));
+    };
+    if (fade && !reducedMotion.matches) {
+      cinema.classList.add("is-leaving");
+      cinemaTimer = setTimeout(reveal, 250);
+    } else {
+      reveal();
+    }
+  }
+
+  function cancelCinema() {
+    if (cinema.classList.contains("is-leaving")) return;
+    closeCinema();
+  }
+  cinemaNext.addEventListener("click", () => finishCinema(false));
+  cinema.querySelector(".cinema-back").addEventListener("click", cancelCinema);
+  cinema.addEventListener("cancel", event => {
+    event.preventDefault();
+    cancelCinema();
+  });
   stage.addEventListener("click", event => {
     const element = event.target.closest("button");
     if (!element) return;
@@ -271,11 +310,11 @@
   const burst = surprise.querySelector(".surprise-burst");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let burstTimer;
+  let settlePaper;
 
   function revealSurpriseYes() {
     clearTimeout(burstTimer);
     if (!surprise.open) return;
-    burst.replaceChildren();
     surprise.classList.add("is-ready");
     surpriseYes.disabled = false;
     surpriseYes.focus({ preventScroll: true });
@@ -296,8 +335,8 @@
     surprise.classList.remove("is-ready");
     surpriseYes.disabled = true;
     // Measure the page before opening the modal or changing its scrollbar.
-    const animate = !reducedMotion.matches && Element.prototype.animate && window.tearInvitation;
-    if (animate) window.tearInvitation(welcome.closest(".page"), burst, origin);
+    const animate = !reducedMotion.matches && !!Element.prototype.animate && !!window.tearInvitation;
+    settlePaper = window.tearInvitation?.(welcome.closest(".page"), burst, origin, animate);
     surprise.showModal();
     document.documentElement.classList.add("postal-modal-open");
     if (addHistory && !history.state?.postalSurprise) {
@@ -312,6 +351,8 @@
 
   function closeSurprise() {
     clearTimeout(burstTimer);
+    settlePaper?.();
+    settlePaper = null;
     surprise.close();
     burst.replaceChildren();
     surprise.classList.remove("is-ready");
@@ -342,7 +383,11 @@
     if (!surprise.open && event.state?.postalSurprise) openSurprise(null, null, false);
   });
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches && surprise.open) revealSurpriseYes();
+    if (reducedMotion.matches && cinema.open) finishCinema(false);
+    if (reducedMotion.matches && surprise.open) {
+      settlePaper?.();
+      revealSurpriseYes();
+    }
   });
 
   function celebrate() {
