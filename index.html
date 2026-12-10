@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="A little note from Isaiah, with a question inside.">
+  <meta property="og:title" content="A little note for you 💌">
+  <meta property="og:description" content="From Isaiah, in Austin.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/love-letter.webp">
+  <link rel="icon" href="assets/heart.png">
+  <link rel="stylesheet" href="style.css">
+  <title>A little note for you · Love Post</title>
+  <script src="invite.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><b>♥</b></span>
+        <span>Love Post</span>
+      </div>
+      <div class="mail-class"><span aria-hidden="true">✳</span> Special delivery</div>
+    </header>
+    <main>
+      <section id="welcome" class="welcome" aria-labelledby="question">
+        <div class="note">
+          <p class="eyebrow"><span aria-hidden="true"></span>A note from Isaiah</p>
+          <h1 id="question">How about a<br><em>second date?</em></h1>
+          <p class="intro">I had fun painting with you. I’ve got a few ideas for round two, if you’re in.</p>
+          <div class="answers">
+            <button class="primary-button" type="button" id="accept"><span class="button-heart" aria-hidden="true">♥</span> Yes, let’s do it!</button>
+            <button class="text-button" type="button" id="decline">Maybe another time</button>
+          </div>
+        </div>
+        <figure class="artwork" aria-label="A heart-filled love letter on a pink postage stamp">
+          <div class="stamp-shadow"><div class="stamp">
+            <div class="stamp-inner">
+              <div class="stamp-caption" aria-hidden="true"><span>U.S. LOVE MAIL</span><span>♥ ♥</span></div>
+              <img src="assets/love-letter.webp" alt="" width="1402" height="1122" fetchpriority="high">
+              <div class="stamp-base" aria-hidden="true"><span>Love Letter</span><span class="stamp-stars">✧ ✦ ✧</span></div>
+            </div>
+          </div></div>
+          <div class="postmark" aria-hidden="true">
+            <div class="postmark-ring"><b>AUSTIN</b><span>✦</span><b>TEXAS</b></div>
+            <div class="postmark-waves"><i></i><i></i><i></i></div>
+          </div>
+        </figure>
+      </section>
+      <section id="journey" class="journey" hidden aria-label="Your reply">
+        <div class="journey-bar"><button id="back" class="back-button" type="button"><span aria-hidden="true">‹</span> Back</button><span id="step-label"></span></div>
+        <div id="stage"></div>
+      </section>
+    </main>
+    <footer class="letter-footer">
+      <div class="postscript"><span aria-hidden="true">P.S.</span> No paintbrushes required this time.</div>
+      <div class="signature">Isaiah<span aria-hidden="true">♡</span></div>
+    </footer>
+  </div>
+  <canvas id="confetti" hidden aria-hidden="true"></canvas>
+  <noscript><p class="noscript-note">Turn on JavaScript to open the invitation and pick our date.</p></noscript>
+</body>
+</html>
