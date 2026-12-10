@@ -1,0 +1,138 @@
+.postal-modal-open { overflow: hidden; }
+
+#postal-surprise {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--red);
+  overscroll-behavior: contain;
+}
+
+#postal-surprise[open] { display: grid; place-items: center; }
+#postal-surprise::backdrop { background: transparent; }
+#postal-surprise.is-ready { background: var(--paper); }
+
+#postal-surprise[open]::before,
+#postal-surprise[open]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: circle(0 at var(--ox) var(--oy));
+  animation: postal-sweep 950ms cubic-bezier(.25,.78,.25,1) forwards;
+}
+
+#postal-surprise[open]::before { background: #edbac1; }
+#postal-surprise[open]::after { background: var(--paper); animation-delay: 95ms; }
+#postal-surprise.is-ready::before,
+#postal-surprise.is-ready::after { display: none; }
+
+.surprise-burst { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.postal-ring,
+.postal-piece {
+  position: absolute;
+  top: var(--oy);
+  left: var(--ox);
+  pointer-events: none;
+}
+
+.postal-ring {
+  width: 24px;
+  height: 24px;
+  border: 2px dashed #bf5f6b;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: postal-ring-out 850ms ease-out var(--delay) forwards;
+}
+
+.postal-piece {
+  display: block;
+  font-style: normal;
+  opacity: 0;
+  line-height: 1;
+  animation: postal-scatter 1350ms cubic-bezier(.18,.68,.31,1) var(--delay) both;
+}
+
+.postal-heart { color: #c62f4a; font: 46px/1 Georgia, serif; }
+.postal-heart:nth-child(3n) { color: #e37a8a; }
+.postal-star { color: #d6a151; font: 30px/1 Georgia, serif; }
+.postal-strip { width: 11px; height: 27px; background: #e88796; }
+.postal-strip:nth-child(2n) { background: #c83d4d; }
+.postal-envelope {
+  width: 54px;
+  height: 35px;
+  border: 2px solid #a3394b;
+  border-radius: 3px;
+  background: #fff6e9;
+  box-shadow: 2px 3px 0 #c77c82;
+  overflow: hidden;
+}
+.postal-envelope::before {
+  content: "";
+  position: absolute;
+  left: 13%;
+  top: -85%;
+  width: 72%;
+  height: 115%;
+  border: 2px solid #af4955;
+  border-radius: 3px;
+  background: #f9d5d1;
+  transform: rotate(45deg);
+}
+.postal-envelope::after {
+  content: "♥";
+  color: #c63046;
+  position: absolute;
+  left: 41%;
+  top: 27%;
+  font: 14px/1 Georgia, serif;
+}
+
+#surprise-yes {
+  position: relative;
+  margin: 18px;
+  visibility: hidden;
+  pointer-events: none;
+}
+#postal-surprise.is-ready #surprise-yes {
+  visibility: visible;
+  pointer-events: auto;
+  animation: postal-button-in 260ms cubic-bezier(.22,.8,.25,1) both;
+}
+
+@keyframes postal-sweep {
+  to { clip-path: circle(150vmax at var(--ox) var(--oy)); }
+}
+@keyframes postal-ring-out {
+  10% { opacity: .7; }
+  100% { width: 125vmax; height: 125vmax; opacity: 0; }
+}
+@keyframes postal-scatter {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.12); }
+  8%, 63% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--turn)) scale(var(--size));
+  }
+}
+@keyframes postal-button-in {
+  from { opacity: 0; transform: translateY(7px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #postal-surprise[open] { background: var(--paper); }
+  #postal-surprise[open]::before,
+  #postal-surprise[open]::after,
+  #postal-surprise .surprise-burst { display: none; }
+  #postal-surprise.is-ready #surprise-yes { animation: none; }
+}

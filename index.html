@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ed">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="A little note from Isaiah, with a question inside.">
-  <meta property="og:title" content="A little note for you 💌">
+  <meta name="description" content="A little note for Ayesha from Isaiah, with a question inside.">
+  <meta property="og:title" content="A little note for Ayesha 💌">
   <meta property="og:description" content="From Isaiah, in Austin.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://isaiahlovecode99.github.io/second-date-invite/">
@@ -16,9 +16,10 @@
   <meta property="og:image:alt" content="A little note for you from Isaiah, with a heart-filled postage stamp.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/heart.png">
-  <link rel="stylesheet" href="style.css">
-  <title>A little note for you · Love Post</title>
-  <script src="invite.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="surprise.css">
+  <title>A little note for Ayesha · Love Post</title>
+  <script src="invite.js?v=2" defer></script>
 </head>
 <body>
   <div class="page">
@@ -32,7 +33,7 @@
     <main>
       <section id="welcome" class="welcome" aria-labelledby="question">
         <div class="note">
-          <p class="eyebrow"><span aria-hidden="true"></span>A note from Isaiah</p>
+          <p class="eyebrow"><span aria-hidden="true"></span>For Ayesha, from Isaiah</p>
           <h1 id="question">How about a<br><em>second date?</em></h1>
           <p class="intro">I had fun painting with you. I’ve got a few ideas for round two, if you’re in.</p>
           <div class="answers">
@@ -64,6 +65,10 @@
       <div class="signature">Isaiah<span aria-hidden="true">♡</span></div>
     </footer>
   </div>
+  <dialog id="postal-surprise" aria-label="A little surprise">
+    <div class="surprise-burst" aria-hidden="true"></div>
+    <button id="surprise-yes" type="button" class="primary-button" autofocus><span class="button-heart" aria-hidden="true">♥</span> Yes, let’s do it!</button>
+  </dialog>
   <canvas id="confetti" hidden aria-hidden="true"></canvas>
   <noscript><p class="noscript-note">Turn on JavaScript to open the invitation and pick our date.</p></noscript>
 </body>

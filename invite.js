@@ -13,9 +13,6 @@
   let stopConfetti = () => {};
 
   const artwork = {
-    golf: '<path d="M9 25V5l13 4-13 5M6 26c5 2 11 2 14 0"/><circle cx="24" cy="23" r="2.6"/>',
-    mallet: '<g transform="rotate(-37 16 16)"><rect x="6" y="5" width="18" height="8" rx="2"/><path d="M13 13h4v13a2 2 0 0 1-4 0z"/></g><path d="m23 16 3 1m-5 2 2 3m3-9h3"/>',
-    skate: '<path d="m10 5 8 1 1 7c2 3 4 3 7 4 1 .4 2 1 2 3v1H8c-2 0-3-1-3-3l3-6zM8 21v4m14-4v4M4 26h19c3 0 5-1 6-3M14 10l4-1m-3 5 5-2"/>',
     calendar: '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M11 4v6m10-6v6M5 13h22m-16 6h3m4 0h3"/>',
     clock: '<circle cx="16" cy="16" r="11"/><path d="M16 9v8l5 3"/>',
     heart: '<path d="M15.9 26.1S3.8 19.1 3.8 11.7c0-6.6 8.3-8.6 12.1-2.7 3.9-5.9 12.3-3.9 12.3 2.7 0 7.4-12.3 14.4-12.3 14.4Z"/>',
@@ -23,9 +20,21 @@
   };
 
   const activities = [
-    { id: "golf", name: "The Dirdie Birdie", description: "Indoor mini golf. Loser owes the winner a rematch.", detail: "mini golf at The Dirdie Birdie", icon: "golf" },
-    { id: "rage", name: "Rage room", description: "We get to break stuff on purpose. I’m sold.", detail: "a rage room", icon: "mallet" },
-    { id: "skate", name: "Ice skating", description: "A few laps and an excuse to hold hands.", detail: "ice skating", icon: "skate" }
+    {
+      id: "golf", name: "The Dirdie Birdie", setting: "Mini golf at The Domain",
+      description: "Let’s play all 12 holes and see who gets bragging rights. Loser owes the winner a rematch.",
+      invitation: "Grab a putter", detail: "mini golf at The Dirdie Birdie"
+    },
+    {
+      id: "rage", name: "Rage room", setting: "A smash session for two",
+      description: "We made art on our first date. On our second, how about we put on some goggles and break some shit?",
+      invitation: "Let’s break stuff", detail: "a rage room"
+    },
+    {
+      id: "skate", name: "Ice skating", setting: "An indoor rink",
+      description: "A few laps around the rink, a lot of laughing, and a pretty good excuse to hold your hand.",
+      invitation: "Lace up with me", detail: "ice skating"
+    }
   ];
   const days = [
     { id: "fri", name: "Friday", description: "December 11", icon: "calendar" },
@@ -49,6 +58,22 @@
       return '<button type="button" class="option-row' + (selected ? ' is-selected' : '') + '" data-choice="' + choice.id + '"' + (selected ? ' aria-current="true"' : '') + '><span class="option-icon">' + icon(choice.icon) + '</span><span class="option-text"><span class="option-name">' + choice.name + '</span>' + description + '</span><span class="option-mark" aria-hidden="true">' + (selected ? '♥' : '+') + '</span></button>';
     }).join("");
     return '<div class="option-list">' + rows + '</div>';
+  }
+
+  function activityCards() {
+    const cards = activities.map(activity => {
+      const selected = picks.activity === activity.id;
+      return `<button type="button" class="activity-card activity-${activity.id}" data-choice="${activity.id}"${selected ? ' aria-current="true"' : ''}>
+        <span class="activity-print"><img src="assets/date-${activity.id}.webp" width="600" height="450" alt=""></span>
+        <span class="activity-body">
+          <span class="activity-setting">${activity.setting}</span>
+          <span class="activity-name">${activity.name}</span>
+          <span class="activity-description">${activity.description}</span>
+        </span>
+        <span class="activity-invitation">${activity.invitation}<span aria-hidden="true">♥</span></span>
+      </button>`;
+    });
+    return '<div class="activity-cards">' + cards.join('') + '</div>';
   }
 
   function selectedActivity() {
@@ -83,13 +108,12 @@
   }
 
   function show(next) {
-    const previous = current;
     current = next;
     welcome.hidden = next !== "welcome";
     journey.hidden = next === "welcome";
     if (next === "welcome") {
       stopConfetti();
-      focusScreen(previous === "declined" ? decline : accept);
+      focusScreen(accept);
       return;
     }
 
@@ -97,7 +121,7 @@
     if (next !== "activity") stopConfetti();
     if (next === "activity") {
       stepLabel.textContent = "01 / 03";
-      stage.innerHTML = heading('Pick our date', 'Cool, cool, <em>cool.</em>', 'Playing it very cool over here. What sounds fun to you?') + options("activity", activities);
+      stage.innerHTML = heading('Pick our date', 'Cool, cool, <em>cool.</em>', 'It’s cold outside, so I picked three dates we can do indoors. Which one sounds like us?') + activityCards();
     } else if (next === "day") {
       stepLabel.textContent = "02 / 03";
       stage.innerHTML = heading(selectedActivity().name, 'Pick <em>a day.</em>', 'Which day this weekend works for you?') + options("day", days);
@@ -107,9 +131,6 @@
     } else if (next === "ticket") {
       stepLabel.textContent = "Your reply";
       stage.innerHTML = ticket();
-    } else {
-      stepLabel.textContent = "A little note";
-      stage.innerHTML = heading('From Isaiah', 'All <em>good.</em>', 'I’m glad we got to paint together. Thanks for hearing me out ♡');
     }
     focusScreen(stage.querySelector(".stage-title"));
   }
@@ -156,13 +177,111 @@
   });
 
   back.addEventListener("click", () => {
-    const previous = { activity: "welcome", day: "activity", time: "day", ticket: "time", declined: "welcome" }[current];
+    const previous = { activity: "welcome", day: "activity", time: "day", ticket: "time" }[current];
     if (previous) show(previous);
   });
-  decline.addEventListener("click", () => show("declined"));
-  accept.addEventListener("click", () => {
+  function acceptInvitation() {
     show("activity");
     celebrate();
+  }
+  accept.addEventListener("click", acceptInvitation);
+
+  const surprise = document.getElementById("postal-surprise");
+  const surpriseYes = document.getElementById("surprise-yes");
+  const burst = surprise.querySelector(".surprise-burst");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let burstTimer;
+
+  function revealSurpriseYes() {
+    clearTimeout(burstTimer);
+    if (!surprise.open) return;
+    burst.replaceChildren();
+    surprise.classList.add("is-ready");
+    surpriseYes.disabled = false;
+    surpriseYes.focus({ preventScroll: true });
+  }
+
+  function scatterPaper() {
+    const fragment = document.createDocumentFragment();
+    for (let wave = 0; wave < 3; wave++) {
+      const ring = document.createElement("i");
+      ring.className = "postal-ring";
+      ring.style.setProperty("--delay", wave * 100 + "ms");
+      fragment.append(ring);
+    }
+    const count = window.innerWidth < 640 ? 46 : 72;
+    const kinds = ["heart", "envelope", "strip", "heart", "star", "strip"];
+    for (let i = 0; i < count; i++) {
+      const kind = kinds[i % kinds.length];
+      const piece = document.createElement("i");
+      const angle = Math.PI * 2 * (i + Math.random()) / count;
+      const distance = 25 + Math.random() * 65;
+      piece.className = "postal-piece postal-" + kind;
+      if (kind === "heart") piece.textContent = "♥";
+      if (kind === "star") piece.textContent = "✦";
+      piece.style.setProperty("--dx", Math.cos(angle) * distance + "vmax");
+      piece.style.setProperty("--dy", Math.sin(angle) * distance + "vmax");
+      piece.style.setProperty("--turn", Math.round(Math.random() * 420 - 210) + "deg");
+      piece.style.setProperty("--size", (0.55 + Math.random() * 0.85).toFixed(2));
+      piece.style.setProperty("--delay", Math.round(Math.random() * 170) + "ms");
+      fragment.append(piece);
+    }
+    burst.replaceChildren(fragment);
+  }
+
+  function openSurprise(x, y, addHistory) {
+    if (surprise.open || current !== "welcome") return;
+    const button = decline.getBoundingClientRect();
+    surprise.style.setProperty("--ox", (x ?? button.left + button.width / 2) / window.innerWidth * 100 + "%");
+    surprise.style.setProperty("--oy", (y ?? button.top + button.height / 2) / window.innerHeight * 100 + "%");
+    surprise.classList.remove("is-ready");
+    surpriseYes.disabled = true;
+    surprise.showModal();
+    document.documentElement.classList.add("postal-modal-open");
+    if (addHistory && !history.state?.postalSurprise) {
+      history.pushState({ ...history.state, postalSurprise: true }, "");
+    }
+    if (reducedMotion.matches) {
+      revealSurpriseYes();
+    } else {
+      scatterPaper();
+      burstTimer = setTimeout(revealSurpriseYes, 1580);
+    }
+  }
+
+  function closeSurprise() {
+    clearTimeout(burstTimer);
+    surprise.close();
+    burst.replaceChildren();
+    surprise.classList.remove("is-ready");
+    document.documentElement.classList.remove("postal-modal-open");
+    decline.focus({ preventScroll: true });
+  }
+
+  function leaveSurprise() {
+    closeSurprise();
+    if (history.state?.postalSurprise) history.back();
+  }
+
+  decline.addEventListener("click", event => {
+    const pointer = event.detail > 0;
+    openSurprise(pointer ? event.clientX : null, pointer ? event.clientY : null, true);
+  });
+  surpriseYes.addEventListener("click", () => {
+    if (!surprise.open || surpriseYes.disabled) return;
+    leaveSurprise();
+    acceptInvitation();
+  });
+  surprise.addEventListener("cancel", event => {
+    event.preventDefault();
+    leaveSurprise();
+  });
+  window.addEventListener("popstate", event => {
+    if (surprise.open && !event.state?.postalSurprise) closeSurprise();
+    if (!surprise.open && event.state?.postalSurprise) openSurprise(null, null, false);
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches && surprise.open) revealSurpriseYes();
   });
 
   function celebrate() {
