@@ -58,7 +58,7 @@ h1 em, .stage-title em { color: var(--red); font-weight: 500; }
 .stamp-inner::after { position: absolute; inset: 4px; content: ""; border: 1px solid #bb5060; pointer-events: none; }
 .stamp-caption { display: flex; justify-content: space-between; align-items: center; padding: 13px 15px 1px; font-weight: 700; font-size: clamp(.69rem, 1.1vw, .85rem); letter-spacing: .14em; }
 .stamp-caption span:last-child { letter-spacing: .2em; }
-.stamp img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+.stamp img { width: 100%; height: auto; display: block; }
 .stamp-base { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #bd6b74; margin: 0 12px; padding: 4px 1px 8px; font: italic 1.7rem/1.1 var(--display); letter-spacing: -.06em; }
 .stamp-stars { font: 1rem/1 Georgia, serif; letter-spacing: .2em; }
 .postmark { position: absolute; z-index: 1; bottom: -11%; left: -12%; color: #993345; display: flex; align-items: center; transform: rotate(-12deg); opacity: .89; pointer-events: none; }
