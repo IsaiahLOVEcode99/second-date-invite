@@ -88,8 +88,29 @@ h1 em, .stage-title em { color: var(--red); font-weight: 500; }
 .option-name { display: block; font: bold 1.38rem/1.22 var(--display); letter-spacing: -.035em; }
 .option-desc { display: block; margin-top: 4px; font-size: .94rem; line-height: 1.42; color: var(--muted); }
 .option-mark { color: var(--red); font: 1.5rem/1 var(--display); }
+.weekdays {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-bottom: 17px;
+  padding-bottom: 13px;
+  border-bottom: 1px dashed var(--rule);
+}
+.weekday {
+  display: grid;
+  gap: 4px;
+  padding: 11px 2px;
+  background: #fffcf5;
+  color: var(--ink);
+  border: 1px solid #cdbcad;
+  border-radius: 5px;
+}
+.weekday strong { font: 600 1.05rem/1.2 var(--display); }
+.weekday span { font: .76rem/1.3 var(--body); }
+.weekday[aria-pressed="true"] { background: #fae4df; color: #762834; border-color: #b4515f; box-shadow: inset 0 -2px #b4515f; }
 .option-list.time-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 .time-grid .option-row {

@@ -77,20 +77,50 @@
     return '<p class="stage-kicker">' + kicker + '</p><h2 class="stage-title" tabindex="-1">' + title + '</h2><p class="stage-copy">' + copy + '</p>';
   }
 
-  function options(key, choices, layout = "") {
-    const rows = choices.map(choice => {
-      const selected = choice.id === picks[key];
-      const description = choice.description ? '<span class="option-desc">' + choice.description + '</span>' : "";
-      return '<button type="button" class="option-row' + (selected ? ' is-selected' : '') + '" data-choice="' + choice.id + '"' + (selected ? ' aria-current="true"' : '') + '><span class="option-icon">' + icon(choice.icon) + '</span><span class="option-text"><span class="option-name">' + choice.name + '</span>' + description + '</span><span class="option-mark" aria-hidden="true">' + (selected ? '♥' : '+') + '</span></button>';
+  function meetingButtons(slots, compact = false) {
+    const rows = slots.map(({ day, time, label, detail }) => {
+      const selected = day === picks.day && time === picks.time;
+      return `<button type="button" class="option-row${selected ? ' is-selected' : ''}" data-day="${day}" data-time="${time}"${selected ? ' aria-current="true"' : ''}>
+        <span class="option-icon">${icon(compact ? "clock" : "calendar")}</span>
+        <span class="option-text"><span class="option-name">${label}</span>${detail ? '<span class="option-desc">' + detail + '</span>' : ''}</span>
+        <span class="option-mark" aria-hidden="true">${selected ? '♥' : '+'}</span>
+      </button>`;
     }).join("");
-    return '<div class="option-list ' + layout + '">' + rows + '</div>';
+    return '<div class="option-list' + (compact ? ' time-grid' : '') + '">' + rows + '</div>';
+  }
+
+  function meetingPicker() {
+    const activity = selectedActivity();
+    const timesByDay = schedule[activity.id];
+    const availableDays = days.filter(day => timesByDay[day.id]);
+    const title = 'Pick <em>a time.</em>';
+    if (activity.id === "skate") {
+      const slots = availableDays.map(day => {
+        const time = timesByDay[day.id][0];
+        return { day: day.id, time, label: day.name, detail: day.description + " · Meet at " + time };
+      });
+      return heading(activity.name, title, "When should we meet at Chaparral Ice Northcross?") + meetingButtons(slots);
+    }
+
+    if (!timesByDay[picks.day]) setPick("day", availableDays[0].id);
+    const weekdays = availableDays.map(day =>
+      `<button type="button" class="weekday" data-weekday="${day.id}" aria-pressed="${picks.day === day.id}" aria-controls="meeting-times">
+        <strong>${day.name}</strong><span>${day.description}</span>
+      </button>`
+    ).join("");
+    const slots = timesByDay[picks.day].map(time => ({ day: picks.day, time, label: time }));
+    const prompt = activity.id === "golf"
+      ? "Pick a tee time and I’ll check with The Dirdie Birdie. All times are Austin time."
+      : "Which start time works for you? All times are Austin time.";
+    return heading(activity.name, title, prompt) +
+      '<div class="weekdays" role="group" aria-label="Available days">' + weekdays + '</div>' +
+      '<div id="meeting-times" role="group" aria-label="Times for ' + selectedDay().name + '">' + meetingButtons(slots, true) + '</div>';
   }
 
   function activityCards() {
     const cards = activities.map(activity => {
       const selected = picks.activity === activity.id;
-      const scene = window.dateScenes?.[activity.id];
-      const poster = scene?.svg.replace('viewBox="0 0 360 350"', 'viewBox="0 55 360 245"') || '';
+      const poster = window.dateScenes?.[activity.id]?.poster || '';
       return `<button type="button" class="activity-card activity-${activity.id}" data-choice="${activity.id}"${selected ? ' aria-current="true"' : ''}>
         <span class="activity-print scene-poster" aria-hidden="true">${poster}</span>
         <span class="activity-body">
@@ -153,28 +183,9 @@
     if (next === "activity") {
       stepLabel.textContent = "Step 01";
       stage.innerHTML = heading('Pick our date', 'Cool, cool, <em>cool.</em>', 'It’s cold outside, so I picked three dates we can do indoors. Which one sounds like us?') + activityCards();
-    } else if (next === "day") {
-      const activityDays = schedule[picks.activity];
-      const fixedTimes = Object.values(activityDays).every(times => times.length === 1);
-      stepLabel.textContent = fixedTimes ? "02 / 02" : "02 / 03";
-      const dayChoices = days.filter(day => activityDays[day.id]).map(day => {
-        if (activityDays[day.id].length === 1) {
-          return { ...day, description: day.description + " · Meet at " + activityDays[day.id][0] };
-        }
-        return day;
-      });
-      const prompt = picks.activity === "skate" ? "When should we meet at Chaparral Ice Northcross?" : "Which day this weekend works for you?";
-      const title = fixedTimes ? 'Pick <em>a time.</em>' : 'Pick <em>a day.</em>';
-      stage.innerHTML = heading(selectedActivity().name, title, prompt) + options("day", dayChoices);
     } else if (next === "time") {
-      stepLabel.textContent = "03 / 03";
-      const day = selectedDay();
-      const timeChoices = schedule[picks.activity][day.id].map(name => ({ id: name, name, icon: "clock" }));
-      const prompt = picks.activity === "golf"
-        ? "Pick your favorite tee time and I’ll check with The Dirdie Birdie. All times are Austin time."
-        : "Which start time works for you? All times are Austin time.";
-      const layout = picks.activity === "rage" ? "time-grid" : "";
-      stage.innerHTML = heading(day.name + ', ' + day.description, 'What <em>time?</em>', prompt) + options("time", timeChoices, layout);
+      stepLabel.textContent = "02 / 02";
+      stage.innerHTML = meetingPicker();
     } else if (next === "ticket") {
       stepLabel.textContent = "Your reply";
       stage.innerHTML = ticket();
@@ -209,6 +220,19 @@
     if (status.isConnected) status.textContent = "Copied! Paste it into our text thread.";
   }
 
+  function sizeEntrance() {
+    const svg = cinemaArt.firstElementChild;
+    if (!cinema.open || !svg) return;
+    const box = svg.getBoundingClientRect();
+    const frame = svg.viewBox.baseVal;
+    const scale = Math.min(box.width / frame.width, box.height / frame.height);
+    if (!scale) return;
+    // Extra space beside the centered artwork, in its own SVG coordinates.
+    const wing = Math.max(0, (box.width / scale - frame.width) / 2);
+    svg.style.setProperty("--scene-wing", wing + "px");
+  }
+  window.addEventListener("resize", sizeEntrance);
+
   function chooseActivity(card) {
     if (cinema.open) return;
     stopConfetti();
@@ -216,54 +240,45 @@
     const scene = window.dateScenes?.[id];
     if (reducedMotion.matches || !scene) {
       setPick("activity", id);
-      show("day");
+      show("time");
       return;
     }
     cinema.dataset.activity = id;
     cinema.querySelector("h2").textContent = activities.find(activity => activity.id === id).name;
-    cinemaNext.textContent = id === "skate" ? "Pick a time" : "Pick a day";
     cinemaArt.innerHTML = scene.svg;
     cinema.showModal();
     document.documentElement.classList.add("watching-date");
+    sizeEntrance();
     cinema.classList.add("is-playing");
-    cinemaTimer = setTimeout(() => finishCinema(true), scene.duration);
+    // The final on-screen gesture normally makes the cut. Keep navigation
+    // available if a browser interrupts an animation or omits its end event.
+    cinemaTimer = setTimeout(finishCinema, scene.duration + 180);
   }
 
   function closeCinema() {
     clearTimeout(cinemaTimer);
     cinema.close();
-    cinema.classList.remove("is-playing", "is-leaving");
+    cinema.classList.remove("is-playing");
     document.documentElement.classList.remove("watching-date");
     cinemaArt.replaceChildren();
   }
 
-  function finishCinema(fade) {
-    if (!cinema.open || cinema.classList.contains("is-leaving")) return;
-    clearTimeout(cinemaTimer);
+  function finishCinema() {
+    if (!cinema.open) return;
     setPick("activity", cinema.dataset.activity);
-    show("day", false);
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const reveal = () => {
-      closeCinema();
-      focusScreen(stage.querySelector(".stage-title"));
-    };
-    if (fade && !reducedMotion.matches) {
-      cinema.classList.add("is-leaving");
-      cinemaTimer = setTimeout(reveal, 250);
-    } else {
-      reveal();
-    }
+    show("time", false);
+    closeCinema();
+    focusScreen(stage.querySelector(".stage-title"));
   }
 
-  function cancelCinema() {
-    if (cinema.classList.contains("is-leaving")) return;
-    closeCinema();
-  }
-  cinemaNext.addEventListener("click", () => finishCinema(false));
-  cinema.querySelector(".cinema-back").addEventListener("click", cancelCinema);
+  cinema.addEventListener("animationend", event => {
+    if (event.animationName === window.dateScenes[cinema.dataset.activity]?.cutCue) finishCinema();
+  });
+  cinemaNext.addEventListener("click", finishCinema);
+  cinema.querySelector(".cinema-back").addEventListener("click", closeCinema);
   cinema.addEventListener("cancel", event => {
     event.preventDefault();
-    cancelCinema();
+    closeCinema();
   });
   stage.addEventListener("click", event => {
     const element = event.target.closest("button");
@@ -276,27 +291,19 @@
       chooseActivity(element);
       return;
     }
-    if (current === "day" && element.dataset.choice) {
-      setPick("day", element.dataset.choice);
-      const times = schedule[picks.activity][picks.day];
-      if (times.length === 1) {
-        setPick("time", times[0]);
-        show("ticket");
-      } else {
-        show("time");
-      }
-    } else if (current === "time" && element.dataset.choice) {
-      setPick("time", element.dataset.choice);
+    if (current === "time" && element.dataset.weekday) {
+      setPick("day", element.dataset.weekday);
+      show("time", false);
+      stage.querySelector('[data-weekday="' + picks.day + '"]').focus({ preventScroll: true });
+    } else if (current === "time" && element.dataset.time) {
+      setPick("day", element.dataset.day);
+      setPick("time", element.dataset.time);
       show("ticket");
     }
   });
 
   back.addEventListener("click", () => {
-    if (current === "ticket") {
-      show(schedule[picks.activity][picks.day].length === 1 ? "day" : "time");
-      return;
-    }
-    const previous = { activity: "welcome", day: "activity", time: "day" }[current];
+    const previous = { activity: "welcome", time: "activity", ticket: "time" }[current];
     if (previous) show(previous);
   });
   function acceptInvitation() {
@@ -383,7 +390,7 @@
     if (!surprise.open && event.state?.postalSurprise) openSurprise(null, null, false);
   });
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches && cinema.open) finishCinema(false);
+    if (reducedMotion.matches && cinema.open) finishCinema();
     if (reducedMotion.matches && surprise.open) {
       settlePaper?.();
       revealSurpriseYes();

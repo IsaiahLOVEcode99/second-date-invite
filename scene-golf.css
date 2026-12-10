@@ -18,47 +18,113 @@
   stroke: #334e3d; stroke-width: 1.75; fill: #fff9e8;
 }
 .golf-film .gf-seam { stroke: #667b64; stroke-width: 1.15; }
-.golf-film .gf-near-leg { --trouser: #38513f; }
-.golf-film .gf-far-leg { --trouser: #526a51; }
-.golf-film .gf-trousers { fill: var(--trouser); stroke: #324c3b; stroke-width: 1.2; }
-.golf-film .gf-belt, .golf-film .gf-hair, .golf-film .gf-cap-brim { fill: #31483a; }
+.golf-film .gf-trousers { fill: #34464a; stroke: #293b3b; stroke-width: 1.2; }
+.golf-film .gf-far-leg .gf-trousers { fill: #4e5d5a; }
+.golf-film .gf-hair, .golf-film .gf-beard { fill: #2a211d; }
+.golf-film .gf-fade { fill: #604433; }
+.golf-film .gf-curl { stroke: #50392a; stroke-width: 1.05; }
 .golf-film .gf-neck, .golf-film .gf-face, .golf-film .gf-arm, .golf-film .gf-hand {
-  fill: #b7835e; stroke: #594b38; stroke-width: 1.45;
+  fill: #945d40; stroke: #624330; stroke-width: 1.45;
 }
-.golf-film .gf-far-arm .gf-arm { fill: #a97856; }
-.golf-film .gf-shirt, .golf-film .gf-sleeve { fill: #af5546; stroke: #744136; stroke-width: 1.7; }
-.golf-film .gf-collar { fill: #e4b495; stroke: #744136; stroke-width: 1.3; }
-.golf-film .gf-shirtline { stroke: #82463a; stroke-width: 1.25; }
-.golf-film .gf-cap { fill: #e8ecce; stroke: #344e3e; stroke-width: 1.7; }
-.golf-film .gf-cap-seam { stroke: #91a58a; stroke-width: 1.1; }
-.golf-film .gf-ear { fill: #b7835e; stroke: #654d39; stroke-width: 1.1; }
-.golf-film .gf-face-line, .golf-film .gf-finger { stroke: #614a35; stroke-width: 1.15; }
+.golf-film .gf-far-arm .gf-arm { fill: #85543b; }
+.golf-film .gf-shirt, .golf-film .gf-sleeve { fill: #45657c; stroke: #314a59; stroke-width: 1.7; }
+.golf-film .gf-collar { fill: #7691a2; stroke: #314a59; stroke-width: 1.3; }
+.golf-film .gf-tee { fill: #fff7e8; }
+.golf-film .gf-print { stroke: #bcc7bf; stroke-width: 1.8; }
+.golf-film .gf-shirtline { stroke: #314b5c; stroke-width: 1.25; }
+.golf-film .gf-brow { stroke: #302520; stroke-width: 1.65; }
+.golf-film .gf-glasses { stroke: #292522; stroke-width: 1.55; }
+.golf-film .gf-ear { fill: #945d40; stroke: #624330; stroke-width: 1.1; }
+.golf-film .gf-stud { fill: #fff3da; stroke: #604534; stroke-width: .5; }
+.golf-film .gf-face-line, .golf-film .gf-finger { stroke: #563823; stroke-width: 1.15; }
+.golf-film .gf-bank { stroke: #94af90; stroke-width: 1.2; }
+.golf-film .gf-ball-shadow { fill: #adbea3; }
 .golf-film .gf-farHand .gf-hand { fill: #f5e6c9; }
-.golf-film .gf-plink, .golf-film .gf-pump-mark { stroke: #526f51; stroke-width: 1.8; opacity: 0; }
-.golf-film .gf-ball-roll { transform-origin: 205px 265px; }
+.golf-film .gf-side-shot { transform-origin: 301px 258px; }
+.golf-film .gf-cup-shot { opacity: 0; }
+.golf-film .gf-cup-turf { fill: #d2e1c5; }
+.golf-film .gf-lane { stroke: #acbea1; stroke-width: 1.6; }
+.golf-film .gf-ground-shadow, .golf-film .gf-lens-shadow { fill: #a4b69b; }
+.golf-film .gf-front-glove { fill: #f5e6c9; stroke: #624330; stroke-width: 1.1; }
+.golf-film .gf-front-head { transform-origin: 180px 81px; }
+.golf-film .gf-frontal-stroke { transform-origin: 179px 105px; }
+.golf-film .gf-cup-wall { fill: #789077; }
+.golf-film .gf-cup-lip { stroke: #506e52; stroke-width: 2.8; }
+.golf-film .gf-inner-lip { stroke: #aabd9e; stroke-width: 1.6; }
+.golf-film .gf-lip-grass { stroke: #5f815e; stroke-width: 1.6; }
+.golf-film .gf-incoming { transform: translate(180px,175px) scale(.375); }
+.golf-film .gf-lens-shadow { transform: translate(180px,180px) scale(.6); }
+.golf-film .gf-lens-ball { fill: #fff9e8; stroke: #4a604b; stroke-width: 1; }
+.golf-film .gf-roll-marks { fill: none; stroke: #a8ad91; stroke-width: .62; }
 .golf-film .gf-flag { transform-origin: 304px 167px; }
-.date-cinema.is-playing .golf-film .gf-ball-travel { animation: gf-ball-trip 3900ms linear both; }
-.date-cinema.is-playing .golf-film .gf-ball-roll { animation: gf-ball-spin 3900ms linear both; }
-.date-cinema.is-playing .golf-film .gf-plink { animation: gf-cup 3900ms both; }
-.date-cinema.is-playing .golf-film .gf-pump-mark { animation: gf-win 3900ms both; }
-.date-cinema.is-playing .golf-film .gf-flag { animation: gf-breeze 3900ms ease-in-out both; }
-@keyframes gf-ball-trip {
-  0%, 56% { transform: translate(0,0); }
-  61% { transform: translate(40px,-3px); }
-  67% { transform: translate(74px,-5px); }
-  73% { transform: translate(92px,-7.8px); }
-  76%, 100% { transform: translate(96px,-7px); }
+.date-cinema.is-playing .golf-film .gf-side-shot { animation: gf-to-cup 4600ms both; }
+.date-cinema.is-playing .golf-film .gf-cup-shot { animation: gf-cup-camera 4600ms both; }
+.date-cinema.is-playing .golf-film .gf-front-head { animation: gf-watch 4600ms both; }
+.date-cinema.is-playing .golf-film .gf-frontal-stroke { animation: gf-forward-putt 4600ms both; }
+.date-cinema.is-playing .golf-film .gf-incoming { animation: gf-ball-to-lens 4600ms linear both; }
+.date-cinema.is-playing .golf-film .gf-lens-shadow { animation: gf-rolling-shadow 4600ms linear both; }
+.date-cinema.is-playing .golf-film .gf-roll-marks { animation: gf-dimples 4600ms linear both; }
+.date-cinema.is-playing .golf-film .gf-flag { animation: gf-breeze 4600ms ease-in-out both; }
+/* The physical dialog remains the clipping boundary while the ball overtakes
+   the stage. An ivory frame holds the occluded lens through the route change. */
+.date-cinema[data-activity="golf"].is-playing .cinema-art > svg.golf-film { overflow: visible; }
+.date-cinema[data-activity="golf"].is-playing::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #fff9e8;
+  animation: gf-lens-covered 4600ms linear both;
 }
-@keyframes gf-ball-spin {
-  0%, 56% { transform: rotate(0deg) scale(1); }
-  61% { transform: rotate(327deg) scale(1); }
-  67% { transform: rotate(605deg) scale(1); }
-  73% { transform: rotate(753deg) scale(.92); }
-  77%, 100% { transform: rotate(786deg) scale(0); }
+@keyframes gf-to-cup {
+  0%, 34% { opacity: 1; transform: translate(0,0) scale(1); }
+  39% { opacity: 1; transform: translate(-33px,-22px) scale(1.22); }
+  44%, 100% { opacity: 0; transform: translate(-120px,-80px) scale(3.65); }
 }
-@keyframes gf-cup { 0%,73%,81%,100% { opacity: 0; } 76% { opacity: 1; } }
-@keyframes gf-win { 0%,89%,97%,100% { opacity: 0; } 92%,94% { opacity: .8; } }
+@keyframes gf-cup-camera {
+  0%, 39% { opacity: 0; }
+  44%, 100% { opacity: 1; }
+}
+@keyframes gf-watch {
+  0%, 60% { transform: translateY(1.5px) rotate(3deg); }
+  68%, 100% { transform: translateY(-1.2px) rotate(-2deg); }
+}
+@keyframes gf-forward-putt {
+  0%, 48% { transform: translate(0,0) scaleY(.98); }
+  56% { transform: translate(-1px,-1px) scaleY(.81); animation-timing-function: ease-in; }
+  61% { transform: translate(0,0) scaleY(1); }
+  66% { transform: translate(1px,1px) scaleY(1.12); }
+  75%, 100% { transform: translate(1px,0px) scaleY(1.065); }
+}
+@keyframes gf-ball-to-lens {
+  0%, 61% { transform: translate(180px,175px) scale(.375); }
+  67% { transform: translate(181px,183px) scale(.57); }
+  73% { transform: translate(183px,199px) scale(.95); }
+  79% { transform: translate(184px,223px) scale(1.7); }
+  84% { transform: translate(184px,247px) scale(3.15); }
+  87% { transform: translate(182px,264px) scale(4.7); }
+  90% { transform: translate(180px,278px) scale(7.9); }
+  93% { transform: translate(179px,269px) scale(15.5); }
+  96% { transform: translate(180px,232px) scale(47); }
+  98%, 100% { transform: translate(180px,208px) scale(165); }
+}
+@keyframes gf-rolling-shadow {
+  0%, 61% { opacity: .65; transform: translate(180px,180px) scale(.6); }
+  73% { opacity: .65; transform: translate(183px,211px) scale(1.25); }
+  79% { opacity: .55; transform: translate(184px,243px) scale(2.2); }
+  84% { opacity: .5; transform: translate(184px,284px) scale(3.8); }
+  89%, 100% { opacity: 0; transform: translate(182px,314px) scale(6); }
+}
+@keyframes gf-dimples {
+  0%, 61% { transform: translateY(0); opacity: .94; }
+  75% { transform: translateY(8px); opacity: .94; }
+  88% { transform: translateY(17px); opacity: .9; }
+  96% { transform: translateY(22px); opacity: .25; }
+  98%, 100% { transform: translateY(23px); opacity: 0; }
+}
 @keyframes gf-breeze { 0%,100% { transform: skewY(0deg); } 28%,67% { transform: skewY(-4deg); } 48%,84% { transform: skewY(3deg); } }
+@keyframes gf-lens-covered { 0%, 97% { opacity: 0; } 98.5%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .date-cinema.is-playing .golf-film * { animation: none !important; }
+  .date-cinema.is-playing .golf-film *, .date-cinema[data-activity="golf"].is-playing::after { animation: none !important; }
 }
