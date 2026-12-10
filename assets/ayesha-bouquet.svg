@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 210" role="img" aria-labelledby="bouquet-title">
+  <title id="bouquet-title">A bouquet of white daisies and pink cosmos tied with a red ribbon</title>
+  <defs>
+    <g id="b-leaf">
+      <path d="M0 0C-9-3-11-12-10-22c6 4 13 13 10 22Z" fill="#78946b" stroke="#536e51" stroke-width=".8"/>
+      <path d="M0 0c-3-8-6-14-9-19" fill="none" stroke="#e1dfae" stroke-width=".75"/>
+    </g>
+    <g id="b-sprig">
+      <path d="M0 0C-4-16-2-37 2-53m-4 31-10-10m10 2 11-9M0-38l-7-7m8-1 7-6" fill="none" stroke="#647b5b" stroke-width="1.4"/>
+      <use xlink:href="#b-leaf" transform="translate(-2 -17) rotate(-33) scale(.63)"/>
+      <use xlink:href="#b-leaf" transform="translate(-1 -23) rotate(83) scale(.65)"/>
+      <use xlink:href="#b-leaf" transform="translate(-9 -30) rotate(-22) scale(.52)"/>
+      <use xlink:href="#b-leaf" transform="translate(6 -36) rotate(79) scale(.5)"/>
+      <use xlink:href="#b-leaf" transform="translate(-5 -43) rotate(-16) scale(.43)"/>
+      <use xlink:href="#b-leaf" transform="translate(6 -50) rotate(70) scale(.4)"/>
+      <use xlink:href="#b-leaf" transform="translate(2 -52) rotate(30) scale(.46)"/>
+    </g>
+    <g id="b-bud">
+      <path d="M0 1c-3-1-6-5-5-9 1-3 3-4 4-2 1-5 5-5 7-1 2 5-2 11-6 12Z" fill="#e49aa7" stroke="#a76a71" stroke-width=".8"/>
+      <path d="M-1 1c0-4 1-7 3-11" fill="none" stroke="#c47786" stroke-width=".75"/>
+      <path d="m-5-4 4 3 6-3C4 0 2 2 0 3c-3-1-4-3-5-7Z" fill="#789265" stroke="#5e7959" stroke-width=".7"/>
+    </g>
+    <g id="b-spray">
+      <path d="M0 0c0-14-2-32-4-46m3 29 10-10m-10 1-10-10m9 0 6-8" fill="none" stroke="#728365" stroke-width="1.3"/>
+      <use xlink:href="#b-bud" transform="translate(9 -26) rotate(32) scale(.65)"/>
+      <use xlink:href="#b-bud" transform="translate(-11 -36) rotate(-26) scale(.58)"/>
+      <use xlink:href="#b-bud" transform="translate(4 -44) rotate(25) scale(.58)"/>
+      <use xlink:href="#b-bud" transform="translate(-4 -47) rotate(-11) scale(.66)"/>
+    </g>
+    <g id="b-cosmos-petal">
+      <path d="M-2 1C-6-5-13-15-10-23q1-5 5-4 2-5 5-2 3-4 5-1 6-1 6 4C13-17 7-8 2 1Z" stroke="currentColor" stroke-width=".95"/>
+      <path d="M0-2c-1-9-3-16-5-21M1-3c2-9 4-15 6-18" stroke="currentColor" stroke-width=".8" fill="none" opacity=".55"/>
+    </g>
+    <g id="b-pollen">
+      <path d="M-6 0q-1-3 2-4 0-3 3-2 2-2 4 0 4-1 4 3 2 2 0 4 0 3-3 3-2 2-5 1-3 1-3-2-2 0-2-3Z" fill="#e7b54c" stroke="#a16f31" stroke-width=".8"/>
+      <g fill="#aa732d"><circle cx="-2.9" cy="-1" r=".78"/><circle cx="1.2" cy="-3.2" r=".7"/><circle cx="2.8" cy="1.3" r=".78"/><circle cx="-.7" cy="2.8" r=".66"/></g>
+      <path d="m-3-3 1-1m5 1 .8 1M0-.4l.7-.7" fill="none" stroke="#ffdf77" stroke-width="1.2"/>
+    </g>
+    <g id="b-cosmos">
+      <use xlink:href="#b-cosmos-petal" transform="rotate(-18) scale(.94 .98)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(27) scale(1.02 1.05)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(73) scale(.96 .89)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(116) scale(1 .98)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(157) scale(.93 .94)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(205) scale(1 .86)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(251) scale(.95 1.03)"/>
+      <use xlink:href="#b-cosmos-petal" transform="rotate(296) scale(.97 .93)"/>
+      <use xlink:href="#b-pollen"/>
+    </g>
+    <g id="b-daisy-petal">
+      <path d="M-1 0C-4-5-7-16-4-22q3-5 5-1C5-16 3-5 1 0Z" fill="#fffcdf" stroke="#aa9b75" stroke-width=".8"/>
+      <path d="m0-3-1.3-14" fill="none" stroke="#e4cca7" stroke-width=".72"/>
+    </g>
+    <g id="b-daisy">
+      <use xlink:href="#b-daisy-petal" transform="rotate(-18) scale(1 .95)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(12) scale(.92 .86)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(43)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(75) scale(1 .92)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(106) scale(.97 1.05)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(138) scale(.93 .89)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(169)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(199) scale(.96 .94)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(229) scale(.93 1.06)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(257)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(287) scale(1 .88)"/>
+      <use xlink:href="#b-daisy-petal" transform="rotate(315) scale(1 .97)"/>
+      <use xlink:href="#b-pollen" transform="scale(.94)"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Individual stems fan outward from the ribbon. -->
+    <g fill="none" stroke="#69815b" stroke-width="2">
+      <path d="M158 205C142 137 104 95 70 65"/>
+      <path d="M160 205c-26-79-69-85-111-103"/>
+      <path d="M156 205c-4-50-22-116-25-172"/>
+      <path d="M157 206C151 140 163 80 179 38"/>
+      <path d="M156 206c12-68 49-100 76-133"/>
+      <path d="M153 204c24-52 62-75 108-92"/>
+      <path d="M161 204c-13-51-22-72-35-112"/>
+      <path d="M154 205c7-45 20-76 34-96"/>
+    </g>
+    <g fill="none" stroke="#a5a079" stroke-width="1.55">
+      <path d="M155 203C128 146 77 126 32 120"/>
+      <path d="M161 204c-5-59-8-101-6-153"/>
+      <path d="M158 204c20-44 58-87 109-108"/>
+      <path d="M159 205c-19-67-51-104-66-151"/>
+      <path d="M156 205c14-67 46-117 57-150"/>
+    </g>
+    <g>
+      <use xlink:href="#b-sprig" transform="translate(80 104) rotate(-57) scale(.95)"/>
+      <use xlink:href="#b-sprig" transform="translate(124 101) rotate(-21) scale(1.24)"/>
+      <use xlink:href="#b-sprig" transform="translate(177 86) rotate(29) scale(1.28)"/>
+      <use xlink:href="#b-sprig" transform="translate(214 131) rotate(63) scale(1.07)"/>
+      <use xlink:href="#b-sprig" transform="translate(142 157) rotate(-54) scale(.88)"/>
+      <use xlink:href="#b-sprig" transform="translate(163 162) rotate(46) scale(.87)"/>
+      <use xlink:href="#b-spray" transform="translate(79 105) rotate(-40) scale(1.12)"/>
+      <use xlink:href="#b-spray" transform="translate(155 70) rotate(4) scale(1.12)"/>
+      <use xlink:href="#b-spray" transform="translate(241 98) rotate(42) scale(1.07)"/>
+      <use xlink:href="#b-spray" transform="translate(75 130) rotate(-78) scale(.88)"/>
+      <use xlink:href="#b-leaf" transform="translate(133 157) rotate(-54) scale(1.32)"/>
+      <use xlink:href="#b-leaf" transform="translate(146 164) rotate(3) scale(1.15)"/>
+      <use xlink:href="#b-leaf" transform="translate(168 149) rotate(65) scale(1.25)"/>
+      <use xlink:href="#b-leaf" transform="translate(177 160) rotate(96) scale(1.18)"/>
+      <use xlink:href="#b-leaf" transform="translate(100 111) rotate(-37) scale(1.1)"/>
+      <use xlink:href="#b-leaf" transform="translate(211 107) rotate(47) scale(1.05)"/>
+    </g>
+    <use xlink:href="#b-daisy" transform="translate(130 30) rotate(-24) scale(.96 .85)"/>
+    <use xlink:href="#b-cosmos" transform="translate(182 39) rotate(13) scale(.98 .91)" fill="#e783a7" color="#aa5277"/>
+    <use xlink:href="#b-daisy" transform="translate(75 66) rotate(18) scale(1.22 1.06)"/>
+    <use xlink:href="#b-daisy" transform="translate(231 70) rotate(-19) scale(1.01 .86)"/>
+    <use xlink:href="#b-cosmos" transform="translate(49 103) rotate(-20) scale(.84 .66)" fill="#f1b2c1" color="#ba7b8b"/>
+    <use xlink:href="#b-cosmos" transform="translate(126 87) rotate(-7) scale(1.18 1.06)" fill="#ee92ae" color="#b65e7e"/>
+    <use xlink:href="#b-daisy" transform="translate(185 111) rotate(16) scale(1.1 .97)"/>
+    <use xlink:href="#b-cosmos" transform="translate(258 111) rotate(22) scale(.78 .68)" fill="#efa4b6" color="#b3687f"/>
+    <g fill="#bd6272" stroke="#995263" stroke-width=".9">
+      <path d="M158 186c-5-8-11-15-18-15-6 0-5 6-2 10 4 5 14 7 20 5Z"/>
+      <path d="M157 186c4-9 8-17 15-18 5 1 5 5 2 9-4 5-10 9-17 9Z"/>
+      <path d="M156 185c-3 8-9 11-15 11l3 3-2 4c9-2 14-11 16-17Z"/>
+      <path d="M158 186c3 9 8 12 13 14l-4 1 1 4c-7-4-11-11-12-18Z"/>
+      <path d="M154 182q4-2 7 1l-1 6q-3 2-6-1Z" fill="#ce7986"/>
+    </g>
+  </g>
+</svg>

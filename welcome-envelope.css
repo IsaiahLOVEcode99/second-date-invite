@@ -15,40 +15,72 @@
   text-align: center;
 }
 
-.addressed-envelope {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.envelope-folds {
+.addressed-envelope { display: block; width: 100%; height: auto; overflow: visible; }
+.envelope-pose,
+.envelope-address-face,
+.envelope-flap-face,
+.envelope-lining,
+.envelope-lid,
+.envelope-flowers {
   transform-box: view-box;
-  transform-origin: 180px 130px;
-  transform: rotate(-4deg);
-  filter: drop-shadow(1px 3px 1px rgb(93 57 40 / 14%)) drop-shadow(3px 9px 8px rgb(93 57 40 / 12%));
-  transition: transform 420ms ease;
 }
 
-.envelope-front-flap, .envelope-rear-flap {
-  transform-box: view-box;
-  transform-origin: 180px 40px;
+.envelope-pose {
+  transform-origin: 180px 120px;
+  transform: rotate(-3deg);
+  filter: drop-shadow(1px 2px 1px rgb(93 57 40 / 13%)) drop-shadow(2px 7px 5px rgb(93 57 40 / 12%));
+  transition: transform 470ms ease 260ms;
 }
 
-/* One face folds down to the hinge as the other lifts behind the note. */
-.envelope-front-flap { transform: scaleY(1); transition: transform 180ms ease-out 190ms; }
-.envelope-rear-flap { transform: scaleY(0); transition: transform 190ms ease-in; }
-.envelope-insert { transition: transform 195ms ease-in; }
-.addressed-envelope[data-open="true"] .envelope-folds { transform: translateY(21px) rotate(-1deg) scale(.91); }
-.addressed-envelope[data-open="true"] .envelope-front-flap { transform: scaleY(0); transition: transform 180ms ease-in; }
-.addressed-envelope[data-open="true"] .envelope-rear-flap { transform: scaleY(-.92); transition: transform 230ms ease-out 175ms; }
-.addressed-envelope[data-open="true"] .envelope-insert { transform: translateY(-56px); transition: transform 310ms cubic-bezier(.2,.8,.25,1) 235ms; }
-.envelope-recipient { font: italic 34px "Snell Roundhand", "Palatino Linotype", Georgia, serif; }
-.envelope-sender { font: 15px var(--type); letter-spacing: .06em; }
+.envelope-address-face, .envelope-flap-face { transform-origin: 180px 142px; }
+/* The two sides meet edge-on. Closing tucks in the bouquet before the return turn. */
+.envelope-address-face {
+  transform: skewY(0deg) scaleX(1);
+  transition: transform 280ms ease-out 690ms;
+}
+.envelope-flap-face {
+  transform: skewY(6deg) scaleX(0);
+  transition: transform 240ms ease-in 450ms;
+}
 
+.envelope-lid, .envelope-lining { transform-origin: 180px 58px; }
+.envelope-lid { transform: scaleY(1); transition: transform 160ms ease-out 270ms; }
+.envelope-lining { transform: scaleY(0); transition: transform 170ms ease-in 110ms; }
+.envelope-flowers {
+  transform-origin: 180px 137px;
+  transform: translateY(110px) scale(.73) rotate(-4deg);
+  transition: transform 300ms ease-in;
+}
+
+.addressed-envelope[data-open="true"] .envelope-pose {
+  transform: translateY(53px) rotate(1deg) scale(.87);
+  transition: transform 740ms cubic-bezier(.35,.03,.18,1) 270ms;
+}
+.addressed-envelope[data-open="true"] .envelope-address-face {
+  transform: skewY(-6deg) scaleX(0);
+  transition: transform 240ms ease-in;
+}
+.addressed-envelope[data-open="true"] .envelope-flap-face {
+  transform: skewY(0deg) scaleX(1);
+  transition: transform 280ms ease-out 240ms;
+}
+.addressed-envelope[data-open="true"] .envelope-lid {
+  transform: scaleY(0);
+  transition: transform 180ms ease-in 545ms;
+}
+.addressed-envelope[data-open="true"] .envelope-lining {
+  transform: scaleY(-.86);
+  transition: transform 200ms ease-out 725ms;
+}
+.addressed-envelope[data-open="true"] .envelope-flowers {
+  transform: translateY(0) scale(1) rotate(0);
+  transition: transform 620ms cubic-bezier(.22,.75,.23,1.05) 835ms;
+}
+.envelope-recipient { font: italic 44px "Snell Roundhand", "Palatino Linotype", Georgia, serif; }
+.envelope-sender { font: 15px var(--type); letter-spacing: .035em; }
 .envelope-hint {
   display: inline-block;
-  margin: 6px 0 4px;
+  margin: 5px 0 4px;
   color: #795747;
   font: italic 1rem/1.35 var(--display);
   text-decoration: underline;
@@ -57,20 +89,15 @@
 }
 
 @media (hover: hover) {
-  .envelope-toggle:hover .addressed-envelope[data-open="false"] .envelope-folds {
-    transform: rotate(-2.5deg) translateY(-2px);
+  .envelope-toggle:hover .addressed-envelope[data-open="false"] .envelope-pose {
+    transform: rotate(-1.75deg) translateY(-2px);
   }
   .envelope-toggle:hover .envelope-hint { color: var(--red); }
 }
-
 @media (max-width: 700px) {
-  .artwork.envelope-artwork {
-    width: min(100%, 320px);
-    margin: 0 auto 14px;
-  }
+  .artwork.envelope-artwork { width: min(100%, 320px); margin: 0 auto 12px; }
   .envelope-hint { margin-top: 0; font-size: .94rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .envelope-folds, .envelope-front-flap, .envelope-rear-flap, .envelope-insert { transition: none; }
+  .addressed-envelope g { transition: none !important; }
 }

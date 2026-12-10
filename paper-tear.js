@@ -51,21 +51,31 @@
     const box = source.getBoundingClientRect();
     if (!box.width || !box.height) return [];
     const vector = source.namespaceURI === svgNS;
-    if (vector && !source.id) source.id = "addressed-envelope-print";
-    // A broad piece keeps the handwritten address recognizable. The smaller
-    // strip carries the other part of the same print across the screen.
+    // Preserve the selected face, even when the flip is still in progress.
+    // Direct SVG copies also retain external flower images as normal images.
+    const open = source.dataset.open === "true";
     return [[0, .77], [.77, 1]].map(([from, to], i) => {
       const paper = document.createElement("div");
       paper.className = "blast-piece envelope-piece";
       let print;
       if (vector) {
-        print = document.createElementNS(svgNS, "svg");
-        print.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
-        const use = document.createElementNS(svgNS, "use");
-        use.setAttribute("href", "#" + source.id);
-        use.setAttribute("width", box.width);
-        use.setAttribute("height", box.height);
-        print.append(use);
+        print = source.cloneNode(true);
+        print.removeAttribute("id");
+        print.querySelector(open ? ".envelope-address-face" : ".envelope-flap-face")?.remove();
+        const face = print.querySelector(open ? ".envelope-flap-face" : ".envelope-address-face");
+        if (face) {
+          Object.assign(face.style, { visibility: "visible", transform: "none", transition: "none", animation: "none" });
+        }
+        // Each copy needs its own SVG clipping reference for the bouquet.
+        for (const clip of print.querySelectorAll("clipPath[id]")) {
+          const oldReference = "url(#" + clip.id + ")";
+          clip.id += "-scrap-" + i;
+          for (const clipped of print.querySelectorAll("[clip-path]")) {
+            if (clipped.getAttribute("clip-path") === oldReference) {
+              clipped.setAttribute("clip-path", "url(#" + clip.id + ")");
+            }
+          }
+        }
       } else {
         print = document.createElement("img");
         print.src = source.currentSrc || source.src;
