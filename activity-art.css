@@ -1,0 +1,128 @@
+.kinetic-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--art-field);
+  color: var(--art-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kinetic-golf { --art-field: #e3efde; --art-ink: #345c44; --art-wash: #cdddbe; --art-paper: #fff9e7; }
+.kinetic-rage { --art-field: #f9e3ce; --art-ink: #a74729; --art-wash: #edbc98; --art-paper: #fff4df; }
+.kinetic-skate { --art-field: #e0e8f3; --art-ink: #415a80; --art-wash: #becee3; --art-paper: #fffaf0; }
+.ka-line, .ka-paper, .ka-tool, .ka-support { stroke: currentColor; stroke-width: 2.35; fill: none; }
+.ka-paper { fill: var(--art-paper); }
+.ka-land { fill: var(--art-wash); }
+.ka-tool, .ka-support { fill: var(--art-wash); }
+.ka-solid, .ka-icon, .ka-chip { fill: currentColor; }
+.ka-fine, .ka-quiet, .ka-ground, .ka-track-start, .ka-track { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.ka-quiet { opacity: .42; }
+.ka-ground { opacity: .5; }
+.ka-track-start, .ka-track { stroke-width: 1.8; opacity: .66; }
+.ka-track { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.ka-impact, .ka-plink, .ka-shards { opacity: 0; }
+.kinetic-art g { transform-box: view-box; }
+.ka-club { transform-origin: 100px 54px; transform: rotate(13deg); }
+.ka-ball-roll { transform-origin: 111px 150px; }
+.ka-hammer { transform-origin: 95px 52px; transform: rotate(-43deg); }
+.ka-piece-left { transform-origin: 143px 150px; }
+.ka-piece-mid { transform-origin: 164px 161px; }
+.ka-piece-right { transform-origin: 199px 157px; }
+.ka-skater { transform-origin: 150px 174px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .activity-card.is-playing .ka-club { animation: ka-putt 1000ms both; }
+  .activity-card.is-playing .ka-ball-travel { animation: ka-travel 1000ms linear both; }
+  .activity-card.is-playing .ka-ball-roll { animation: ka-roll 1000ms linear both; }
+  .activity-card.is-playing .ka-plink { animation: ka-in 1000ms linear both; }
+  .activity-card.is-playing .ka-hammer { animation: ka-swing 1000ms both; }
+  .activity-card.is-playing .ka-dish { animation: ka-swap-out 1000ms steps(1, end) both; }
+  .activity-card.is-playing .ka-shards { animation: ka-swap-in 1000ms steps(1, end) both; }
+  .activity-card.is-playing .ka-piece-left { animation: ka-scatter-left 1000ms both; }
+  .activity-card.is-playing .ka-piece-mid { animation: ka-scatter-mid 1000ms both; }
+  .activity-card.is-playing .ka-piece-right { animation: ka-scatter-right 1000ms both; }
+  .activity-card.is-playing .ka-chip-a { animation: ka-fleck-a 1000ms both; }
+  .activity-card.is-playing .ka-chip-b { animation: ka-fleck-b 1000ms both; }
+  .activity-card.is-playing .ka-impact { animation: ka-pop 1000ms linear both; }
+  .activity-card.is-playing .ka-skater { animation: ka-glide 1000ms linear both; }
+  .activity-card.is-playing .ka-track { animation: ka-carve 1000ms linear both; }
+}
+@keyframes ka-putt {
+  0% { transform: rotate(13deg); }
+  16% { transform: rotate(25deg); animation-timing-function: ease-in; }
+  34% { transform: rotate(0deg); }
+  45% { transform: rotate(-15deg); }
+  100% { transform: rotate(-8deg); }
+}
+@keyframes ka-travel {
+  0%, 34% { transform: translate(0, 0); }
+  49% { transform: translate(51px, -3px); }
+  66% { transform: translate(95px, -6px); }
+  84% { transform: translate(122px, -8px); }
+  92%, 100% { transform: translate(126px, -7px); }
+}
+@keyframes ka-roll {
+  0%, 34% { transform: rotate(0deg) scale(1); }
+  49% { transform: rotate(365deg) scale(1); }
+  66% { transform: rotate(680deg) scale(1); }
+  84% { transform: rotate(870deg) scale(.96); }
+  94%, 100% { transform: rotate(906deg) scale(0); }
+}
+@keyframes ka-in { 0%, 85%, 100% { opacity: 0; } 92% { opacity: 1; } }
+@keyframes ka-swing {
+  0% { transform: rotate(-43deg); }
+  20% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.55,0,.88,.5); }
+  44% { transform: rotate(0deg); }
+  58% { transform: rotate(-13deg); }
+  100% { transform: rotate(-25deg); }
+}
+@keyframes ka-swap-out { 0% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes ka-swap-in { 0% { opacity: 0; } 44%, 100% { opacity: 1; } }
+@keyframes ka-scatter-left {
+  0%, 44% { transform: translate(0, 0) rotate(0deg); }
+  65% { transform: translate(-19px, -16px) rotate(-26deg); }
+  90%, 100% { transform: translate(-33px, 23px) rotate(-47deg); }
+}
+@keyframes ka-scatter-mid {
+  0%, 44% { transform: translate(0, 0) rotate(0deg); }
+  66% { transform: translate(-4px, -3px) rotate(12deg); }
+  90%, 100% { transform: translate(-10px, 6px) rotate(30deg); }
+}
+@keyframes ka-scatter-right {
+  0%, 44% { transform: translate(0, 0) rotate(0deg); }
+  67% { transform: translate(21px, -12px) rotate(16deg); }
+  92%, 100% { transform: translate(38px, 9px) rotate(36deg); }
+}
+@keyframes ka-fleck-a {
+  0%, 44% { transform: translate(0, 0); opacity: 0; }
+  48% { opacity: 1; }
+  65% { transform: translate(-23px, -35px); }
+  95%, 100% { transform: translate(-39px, 32px); opacity: 0; }
+}
+@keyframes ka-fleck-b {
+  0%, 44% { transform: translate(0, 0); opacity: 0; }
+  48% { opacity: 1; }
+  65% { transform: translate(21px, -28px); }
+  95%, 100% { transform: translate(45px, 28px); opacity: 0; }
+}
+@keyframes ka-pop { 0%, 42%, 67%, 100% { opacity: 0; } 45%, 54% { opacity: 1; } }
+@keyframes ka-glide {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  13% { transform: translate(6px, 2.7px) rotate(3deg); }
+  31% { transform: translate(30px, 9.3px) rotate(6deg); }
+  50% { transform: translate(60px, 7px) rotate(-5deg); }
+  69% { transform: translate(85px, -10px) rotate(-12deg); }
+  85% { transform: translate(104px, -23px) rotate(-8deg); }
+  100% { transform: translate(110px, -25px) rotate(-4deg); }
+}
+@keyframes ka-carve {
+  0% { stroke-dashoffset: 100; }
+  13% { stroke-dashoffset: 95; }
+  31% { stroke-dashoffset: 74; }
+  50% { stroke-dashoffset: 48; }
+  69% { stroke-dashoffset: 23; }
+  85% { stroke-dashoffset: 5; }
+  100% { stroke-dashoffset: 0; }
+}

@@ -11,6 +11,7 @@
   const picks = { activity: "", day: "", time: "" };
   let current = "welcome";
   let stopConfetti = () => {};
+  let activityTransition = null;
 
   const artwork = {
     calendar: '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M11 4v6m10-6v6M5 13h22m-16 6h3m4 0h3"/>',
@@ -22,18 +23,18 @@
   const activities = [
     {
       id: "golf", name: "The Dirdie Birdie", setting: "Mini golf at The Domain",
-      description: "Let’s play all 12 holes and see who gets bragging rights. Loser owes the winner a rematch.",
-      invitation: "Grab a putter", detail: "mini golf at The Dirdie Birdie"
+      description: "Twelve holes. Loser owes the winner a rematch.",
+      invitation: "Fri after 7 · Sat · Sun", detail: "mini golf at The Dirdie Birdie"
     },
     {
-      id: "rage", name: "Rage room", setting: "A smash session for two",
-      description: "We made art on our first date. On our second, how about we put on some goggles and break some shit?",
-      invitation: "Let’s break stuff", detail: "a rage room"
+      id: "rage", name: "Rage room", setting: "25 minutes for two",
+      description: "We made art last time. This time we get to break stuff.",
+      invitation: "Sat · Sun", detail: "a rage room"
     },
     {
-      id: "skate", name: "Ice skating", setting: "An indoor rink",
-      description: "A few laps around the rink, a lot of laughing, and a pretty good excuse to hold your hand.",
-      invitation: "Lace up with me", detail: "ice skating"
+      id: "skate", name: "Ice skating", setting: "Chaparral Ice Northcross",
+      description: "A few laps and a pretty good excuse to hold your hand.",
+      invitation: "Sat · Sun", detail: "ice skating at Chaparral Ice Northcross"
     }
   ];
   const days = [
@@ -41,7 +42,29 @@
     { id: "sat", name: "Saturday", description: "December 12", icon: "calendar" },
     { id: "sun", name: "Sunday", description: "December 13", icon: "calendar" }
   ];
-  const times = ["5:30 PM", "6:00 PM", "6:30 PM"].map(name => ({ id: name, name, icon: "clock" }));
+  const weekendGolf = ["5:30 PM", "6:00 PM", "6:30 PM"];
+  const schedule = {
+    golf: {
+      fri: ["7:30 PM", "8:00 PM", "8:30 PM"],
+      sat: weekendGolf,
+      sun: weekendGolf
+    },
+    rage: {
+      sat: ["1:00 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM"],
+      sun: ["12:30 PM", "1:00 PM", "1:30 PM", "2:30 PM", "3:30 PM", "4:00 PM", "4:30 PM"]
+    },
+    skate: {
+      sat: ["1:00–3:00 PM"],
+      sun: ["3:15–5:15 PM"]
+    }
+  };
+
+  function setPick(key, value) {
+    if (picks[key] === value) return;
+    if (key === "activity") picks.day = "";
+    if (key === "activity" || key === "day") picks.time = "";
+    picks[key] = value;
+  }
 
   function icon(name) {
     return '<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + artwork[name] + '</svg>';
@@ -51,20 +74,20 @@
     return '<p class="stage-kicker">' + kicker + '</p><h2 class="stage-title" tabindex="-1">' + title + '</h2><p class="stage-copy">' + copy + '</p>';
   }
 
-  function options(key, choices) {
+  function options(key, choices, layout = "") {
     const rows = choices.map(choice => {
       const selected = choice.id === picks[key];
       const description = choice.description ? '<span class="option-desc">' + choice.description + '</span>' : "";
       return '<button type="button" class="option-row' + (selected ? ' is-selected' : '') + '" data-choice="' + choice.id + '"' + (selected ? ' aria-current="true"' : '') + '><span class="option-icon">' + icon(choice.icon) + '</span><span class="option-text"><span class="option-name">' + choice.name + '</span>' + description + '</span><span class="option-mark" aria-hidden="true">' + (selected ? '♥' : '+') + '</span></button>';
     }).join("");
-    return '<div class="option-list">' + rows + '</div>';
+    return '<div class="option-list ' + layout + '">' + rows + '</div>';
   }
 
   function activityCards() {
     const cards = activities.map(activity => {
       const selected = picks.activity === activity.id;
       return `<button type="button" class="activity-card activity-${activity.id}" data-choice="${activity.id}"${selected ? ' aria-current="true"' : ''}>
-        <span class="activity-print"><img src="assets/date-${activity.id}.webp" width="600" height="450" alt=""></span>
+        <span class="activity-print">${window.activityIllustration?.(activity.id) || ''}</span>
         <span class="activity-body">
           <span class="activity-setting">${activity.setting}</span>
           <span class="activity-name">${activity.name}</span>
@@ -86,7 +109,8 @@
 
   function replyText() {
     const day = selectedDay();
-    return 'I’m in for round two! My pick is ' + selectedActivity().detail + ' on ' + day.name + ', ' + day.description + ' at ' + picks.time + ' (Austin time). ♥';
+    const timing = picks.activity === "skate" ? " for the " + picks.time + " session" : " at " + picks.time;
+    return 'I’m in for round two! My pick is ' + selectedActivity().detail + ' on ' + day.name + ', ' + day.description + timing + ' (Austin time). ♥';
   }
 
   function messageUrl() {
@@ -97,8 +121,9 @@
 
   function ticket() {
     const day = selectedDay();
+    const plan = picks.activity === "skate" ? "Ice skating at Chaparral Ice Northcross" : selectedActivity().name;
     return heading('Return post', 'Sounds like <em>a date.</em>', 'Open a draft and send your pick in our text thread. I’ll take it from there.') +
-      '<div class="ticket"><span class="ticket-stamp" aria-hidden="true">' + icon("heart") + '</span><dl class="ticket-details"><div><dt>The plan</dt><dd>' + selectedActivity().name + '</dd></div><div><dt>The day</dt><dd>' + day.name + ', ' + day.description + '</dd></div><div><dt>The time</dt><dd>' + picks.time + ' · Austin time</dd></div></dl></div>' +
+      '<div class="ticket"><span class="ticket-stamp" aria-hidden="true">' + icon("heart") + '</span><dl class="ticket-details"><div><dt>The plan</dt><dd>' + plan + '</dd></div><div><dt>The day</dt><dd>' + day.name + ', ' + day.description + '</dd></div><div><dt>The time</dt><dd>' + picks.time + ' · Austin time</dd></div></dl></div>' +
       '<div class="reply-actions"><a class="primary-button" href="' + messageUrl() + '">' + icon("message") + ' Open Messages</a><button type="button" class="text-button" data-action="copy">Copy the plan</button></div><p class="copy-status" role="status" aria-live="polite"></p>';
   }
 
@@ -108,6 +133,8 @@
   }
 
   function show(next) {
+    clearTimeout(activityTransition);
+    activityTransition = null;
     current = next;
     welcome.hidden = next !== "welcome";
     journey.hidden = next === "welcome";
@@ -120,14 +147,30 @@
     journey.dataset.stage = next;
     if (next !== "activity") stopConfetti();
     if (next === "activity") {
-      stepLabel.textContent = "01 / 03";
+      stepLabel.textContent = "Step 01";
       stage.innerHTML = heading('Pick our date', 'Cool, cool, <em>cool.</em>', 'It’s cold outside, so I picked three dates we can do indoors. Which one sounds like us?') + activityCards();
     } else if (next === "day") {
-      stepLabel.textContent = "02 / 03";
-      stage.innerHTML = heading(selectedActivity().name, 'Pick <em>a day.</em>', 'Which day this weekend works for you?') + options("day", days);
+      const activityDays = schedule[picks.activity];
+      const fixedSessions = Object.values(activityDays).every(times => times.length === 1);
+      stepLabel.textContent = fixedSessions ? "02 / 02" : "02 / 03";
+      const dayChoices = days.filter(day => activityDays[day.id]).map(day => {
+        if (activityDays[day.id].length === 1) {
+          return { ...day, description: day.description + " · " + activityDays[day.id][0] };
+        }
+        return day;
+      });
+      const prompt = picks.activity === "skate" ? "Which public skate at Chaparral Ice Northcross works for you?" : "Which day this weekend works for you?";
+      const title = fixedSessions ? 'Pick <em>a session.</em>' : 'Pick <em>a day.</em>';
+      stage.innerHTML = heading(selectedActivity().name, title, prompt) + options("day", dayChoices);
     } else if (next === "time") {
       stepLabel.textContent = "03 / 03";
-      stage.innerHTML = heading(selectedDay().name + ', ' + selectedDay().description, 'What <em>time?</em>', 'Pick a time that works for you in Austin. I’ll check the details.') + options("time", times);
+      const day = selectedDay();
+      const timeChoices = schedule[picks.activity][day.id].map(name => ({ id: name, name, icon: "clock" }));
+      const prompt = picks.activity === "golf"
+        ? "Pick your favorite tee time and I’ll check with The Dirdie Birdie. All times are Austin time."
+        : "Which start time works for you? All times are Austin time.";
+      const layout = picks.activity === "rage" ? "time-grid" : "";
+      stage.innerHTML = heading(day.name + ', ' + day.description, 'What <em>time?</em>', prompt) + options("time", timeChoices, layout);
     } else if (next === "ticket") {
       stepLabel.textContent = "Your reply";
       stage.innerHTML = ticket();
@@ -162,6 +205,26 @@
     if (status.isConnected) status.textContent = "Copied! Paste it into our text thread.";
   }
 
+  function chooseActivity(card) {
+    if (activityTransition !== null) return;
+    const art = card.querySelector(".activity-print");
+    const proceed = () => {
+      setPick("activity", card.dataset.choice);
+      show("day");
+    };
+    if (reducedMotion.matches || !art.firstElementChild) {
+      proceed();
+      return;
+    }
+    stopConfetti();
+    const bounds = art.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      art.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    card.classList.add("is-playing");
+    activityTransition = setTimeout(proceed, 1150);
+  }
+
   stage.addEventListener("click", event => {
     const element = event.target.closest("button");
     if (!element) return;
@@ -169,15 +232,31 @@
       copyPlan(element);
       return;
     }
-    const next = { activity: "day", day: "time", time: "ticket" }[current];
-    if (next && element.dataset.choice) {
-      picks[current] = element.dataset.choice;
-      show(next);
+    if (current === "activity" && element.dataset.choice) {
+      chooseActivity(element);
+      return;
+    }
+    if (current === "day" && element.dataset.choice) {
+      setPick("day", element.dataset.choice);
+      const times = schedule[picks.activity][picks.day];
+      if (times.length === 1) {
+        setPick("time", times[0]);
+        show("ticket");
+      } else {
+        show("time");
+      }
+    } else if (current === "time" && element.dataset.choice) {
+      setPick("time", element.dataset.choice);
+      show("ticket");
     }
   });
 
   back.addEventListener("click", () => {
-    const previous = { activity: "welcome", day: "activity", time: "day", ticket: "time" }[current];
+    if (current === "ticket") {
+      show(schedule[picks.activity][picks.day].length === 1 ? "day" : "time");
+      return;
+    }
+    const previous = { activity: "welcome", day: "activity", time: "day" }[current];
     if (previous) show(previous);
   });
   function acceptInvitation() {
