@@ -50,12 +50,12 @@
       sun: weekendGolf
     },
     rage: {
-      sat: ["1:00 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM"],
-      sun: ["12:30 PM", "1:00 PM", "1:30 PM", "2:30 PM", "3:30 PM", "4:00 PM", "4:30 PM"]
+      sat: ["7:00 PM", "7:30 PM", "8:00 PM"],
+      sun: ["3:30 PM", "4:00 PM", "4:30 PM"]
     },
     skate: {
-      sat: ["1:00–3:00 PM"],
-      sun: ["3:15–5:15 PM"]
+      sat: ["1:00 PM"],
+      sun: ["3:30 PM"]
     }
   };
 
@@ -109,7 +109,7 @@
 
   function replyText() {
     const day = selectedDay();
-    const timing = picks.activity === "skate" ? " for the " + picks.time + " session" : " at " + picks.time;
+    const timing = picks.activity === "skate" ? ". Let’s meet at " + picks.time : " at " + picks.time;
     return 'I’m in for round two! My pick is ' + selectedActivity().detail + ' on ' + day.name + ', ' + day.description + timing + ' (Austin time). ♥';
   }
 
@@ -122,8 +122,9 @@
   function ticket() {
     const day = selectedDay();
     const plan = picks.activity === "skate" ? "Ice skating at Chaparral Ice Northcross" : selectedActivity().name;
+    const timeLabel = picks.activity === "skate" ? "Meet at" : "The time";
     return heading('Return post', 'Sounds like <em>a date.</em>', 'Open a draft and send your pick in our text thread. I’ll take it from there.') +
-      '<div class="ticket"><span class="ticket-stamp" aria-hidden="true">' + icon("heart") + '</span><dl class="ticket-details"><div><dt>The plan</dt><dd>' + plan + '</dd></div><div><dt>The day</dt><dd>' + day.name + ', ' + day.description + '</dd></div><div><dt>The time</dt><dd>' + picks.time + ' · Austin time</dd></div></dl></div>' +
+      '<div class="ticket"><span class="ticket-stamp" aria-hidden="true">' + icon("heart") + '</span><dl class="ticket-details"><div><dt>The plan</dt><dd>' + plan + '</dd></div><div><dt>The day</dt><dd>' + day.name + ', ' + day.description + '</dd></div><div><dt>' + timeLabel + '</dt><dd>' + picks.time + ' · Austin time</dd></div></dl></div>' +
       '<div class="reply-actions"><a class="primary-button" href="' + messageUrl() + '">' + icon("message") + ' Open Messages</a><button type="button" class="text-button" data-action="copy">Copy the plan</button></div><p class="copy-status" role="status" aria-live="polite"></p>';
   }
 
@@ -151,16 +152,16 @@
       stage.innerHTML = heading('Pick our date', 'Cool, cool, <em>cool.</em>', 'It’s cold outside, so I picked three dates we can do indoors. Which one sounds like us?') + activityCards();
     } else if (next === "day") {
       const activityDays = schedule[picks.activity];
-      const fixedSessions = Object.values(activityDays).every(times => times.length === 1);
-      stepLabel.textContent = fixedSessions ? "02 / 02" : "02 / 03";
+      const fixedTimes = Object.values(activityDays).every(times => times.length === 1);
+      stepLabel.textContent = fixedTimes ? "02 / 02" : "02 / 03";
       const dayChoices = days.filter(day => activityDays[day.id]).map(day => {
         if (activityDays[day.id].length === 1) {
-          return { ...day, description: day.description + " · " + activityDays[day.id][0] };
+          return { ...day, description: day.description + " · Meet at " + activityDays[day.id][0] };
         }
         return day;
       });
-      const prompt = picks.activity === "skate" ? "Which public skate at Chaparral Ice Northcross works for you?" : "Which day this weekend works for you?";
-      const title = fixedSessions ? 'Pick <em>a session.</em>' : 'Pick <em>a day.</em>';
+      const prompt = picks.activity === "skate" ? "When should we meet at Chaparral Ice Northcross?" : "Which day this weekend works for you?";
+      const title = fixedTimes ? 'Pick <em>a time.</em>' : 'Pick <em>a day.</em>';
       stage.innerHTML = heading(selectedActivity().name, title, prompt) + options("day", dayChoices);
     } else if (next === "time") {
       stepLabel.textContent = "03 / 03";
@@ -280,51 +281,32 @@
     surpriseYes.focus({ preventScroll: true });
   }
 
-  function scatterPaper() {
-    const fragment = document.createDocumentFragment();
-    for (let wave = 0; wave < 3; wave++) {
-      const ring = document.createElement("i");
-      ring.className = "postal-ring";
-      ring.style.setProperty("--delay", wave * 100 + "ms");
-      fragment.append(ring);
-    }
-    const count = window.innerWidth < 640 ? 46 : 72;
-    const kinds = ["heart", "envelope", "strip", "heart", "star", "strip"];
-    for (let i = 0; i < count; i++) {
-      const kind = kinds[i % kinds.length];
-      const piece = document.createElement("i");
-      const angle = Math.PI * 2 * (i + Math.random()) / count;
-      const distance = 25 + Math.random() * 65;
-      piece.className = "postal-piece postal-" + kind;
-      if (kind === "heart") piece.textContent = "♥";
-      if (kind === "star") piece.textContent = "✦";
-      piece.style.setProperty("--dx", Math.cos(angle) * distance + "vmax");
-      piece.style.setProperty("--dy", Math.sin(angle) * distance + "vmax");
-      piece.style.setProperty("--turn", Math.round(Math.random() * 420 - 210) + "deg");
-      piece.style.setProperty("--size", (0.55 + Math.random() * 0.85).toFixed(2));
-      piece.style.setProperty("--delay", Math.round(Math.random() * 170) + "ms");
-      fragment.append(piece);
-    }
-    burst.replaceChildren(fragment);
-  }
-
   function openSurprise(x, y, addHistory) {
     if (surprise.open || current !== "welcome") return;
-    const button = decline.getBoundingClientRect();
-    surprise.style.setProperty("--ox", (x ?? button.left + button.width / 2) / window.innerWidth * 100 + "%");
-    surprise.style.setProperty("--oy", (y ?? button.top + button.height / 2) / window.innerHeight * 100 + "%");
+    const noRect = decline.getBoundingClientRect();
+    const yesRect = accept.getBoundingClientRect();
+    const origin = {
+      x: x ?? noRect.left + noRect.width / 2,
+      y: y ?? noRect.top + noRect.height / 2
+    };
+    surprise.style.setProperty("--ox", origin.x + "px");
+    surprise.style.setProperty("--oy", origin.y + "px");
+    surprise.style.setProperty("--hold-x", (yesRect.left + yesRect.width / 2 - window.innerWidth / 2) + "px");
+    surprise.style.setProperty("--hold-y", (yesRect.top + yesRect.height / 2 - window.innerHeight / 2) + "px");
     surprise.classList.remove("is-ready");
     surpriseYes.disabled = true;
+    // Measure the page before opening the modal or changing its scrollbar.
+    const animate = !reducedMotion.matches && Element.prototype.animate && window.tearInvitation;
+    if (animate) window.tearInvitation(welcome.closest(".page"), burst, origin);
     surprise.showModal();
     document.documentElement.classList.add("postal-modal-open");
     if (addHistory && !history.state?.postalSurprise) {
       history.pushState({ ...history.state, postalSurprise: true }, "");
     }
-    if (reducedMotion.matches) {
-      revealSurpriseYes();
+    if (animate) {
+      burstTimer = setTimeout(revealSurpriseYes, 1820);
     } else {
-      scatterPaper();
-      burstTimer = setTimeout(revealSurpriseYes, 1580);
+      revealSurpriseYes();
     }
   }
 
